@@ -408,6 +408,10 @@ def caso(key, sub, meta, secciones, siguiente):
     m = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in meta)
     body = ""
     for titulo, cont, tono in secciones:
+        # Solo dos bloques cortos llevan color de fondo: «El reto» (beige) y el resultado final (verde); el resto va sobre blanco
+        tono = {"El reto": "veis", "The challenge": "veis",
+                "Impacto": "fondito", "Impact": "fondito", "Resultado": "fondito", "Outcome": "fondito",
+                "Resultado y aprendizajes": "fondito", "Outcome and learnings": "fondito"}.get(titulo, "")
         cls = "cs-section" + (f" cs-section--{tono}" if tono else "")
         body += f'<section class="{cls}"><div class="cs-wrap"><h2>{titulo}</h2>\n{cont}\n</div></section>\n'
     nx = P[siguiente]
@@ -419,7 +423,11 @@ def caso(key, sub, meta, secciones, siguiente):
 </main>
 """ + foot()
 
-def co(x, c=""): return f'<div class="callout {c}">{x}</div>'
+import re as _re
+_EMOJI = _re.compile(r'^\s*([\U0001F000-\U0001FAFF⌀-⏿☀-➿⬀-⯿←-⇿️‍]+)\s*')
+def co(x, c=""):
+    """Destacado de un caso: caja con borde a mano alzada. El emoji inicial va aparte, en su columna a la izquierda."""
+    return f'<div class="callout {c}">{_EMOJI.sub(lambda m: f"<span class=\"callout__ico\" aria-hidden=\"true\">{m.group(1)}</span>", x)}</div>'
 def ul(*items): return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 
 def metas(empresa, rol_sector_foco_con):
@@ -459,8 +467,10 @@ def fz():
 <p>{t("El proyecto de Pagos reveló una <strong>oportunidad para rediseñar toda la sección de «Pedidos»</strong>.", "The Payouts project revealed an <strong>opportunity to redesign the whole “Orders” section</strong>.")}</p>
 {co(t("⬆️ <strong>Mejoramos por completo el sistema de filtros</strong>. Ahora incluye pestañas de filtro rápido por estado de pago y «filter chips» visibles, que antes no existían.", "⬆️ <strong>We completely improved the filter system</strong>. It now includes quick-filter tabs by payment status and visible filter chips, which didn’t exist before."))}
 {co(t("🖇️ Cada <strong>pedido pagado ahora enlaza directamente con su pago correspondiente</strong>, creando la trazabilidad de principio a fin que <strong>los agricultores necesitaban</strong>.", "🖇️ Each <strong>paid order now links directly to its corresponding payout</strong>, creating the end-to-end traceability that <strong>farmers needed</strong>."))}""", "fondito"),
-     (t("Impacto y próximos pasos", "Impact and next steps"), f"""{co(t("🚀 La nueva sección de Pagos ya está en producción. Hemos sustituido con éxito el complejo Excel por una experiencia simple, transparente y fiable para nuestros agricultores.", "🚀 The new Payouts section is already in production. We have successfully replaced the complex Excel with a simple, transparent and reliable experience for our farmers."), "callout--gris")}
-{co(t("🚨 El <strong>siguiente paso inmediato es mejorar el formato del informe de Excel descargable</strong>. Fue una decisión deliberada para poder lanzar antes y es la máxima prioridad de la próxima iteración.", "🚨 The <strong>immediate next step is to improve the format of the downloadable Excel report</strong>. It was a deliberate decision so we could launch sooner, and it is the top priority of the next iteration."), "callout--gris")}""", ""),
+     (t("Impacto", "Impact"), f"""{co(t("🚀 La sección de Pagos está <strong>en producción</strong> y disponible para los <strong>más de 350 agricultores</strong> de CrowdFarming, que consultan sus pagos cuando quieren, sin esperar al Excel mensual ni ver ningún tutorial.", "🚀 The Payouts section is <strong>live</strong> and available to CrowdFarming’s <strong>350+ farmers</strong>, who can check their payouts whenever they want, without waiting for the monthly Excel or watching a tutorial."))}
+{co(t("🔗 Cada pedido enlaza con su pago y cada pago con sus pedidos: <strong>trazabilidad completa</strong> de principio a fin.", "🔗 Every order links to its payout and every payout to its orders: <strong>full traceability</strong> from start to finish."), "callout--gris")}
+{co(t("💼 <strong>Menos trabajo manual para Finanzas</strong>: los datos salen de la plataforma, sin un Excel que preparar y explicar cada mes.", "💼 <strong>Less manual work for Finance</strong>: the data comes straight from the platform, with no Excel to prepare and explain every month."), "callout--gris")}
+{co(t("🧭 Lanzamos primero lo esencial y dejamos el informe descargable para la siguiente iteración: una <strong>decisión consciente</strong> para llegar antes a los agricultores.", "🧭 We shipped the essentials first and left the downloadable report for the next iteration: a <strong>deliberate decision</strong> to reach farmers sooner."), "callout--gris")}""", ""),
     ]
     return caso("fz", t("Del Excel gigante a una sección de pagos clara, transparente y trazable para los agricultores.", "From a giant Excel file to a clear, transparent and traceable payouts section for farmers."),
         metas("CrowdFarming (2024)", (t("Agrotech, E-commerce", "Agrotech, E-commerce"), "B2B Design, Partner Portal", t("Product Management, equipo de Finanzas", "Product Management, Finance team"))), S, "hub")
@@ -506,9 +516,9 @@ def hub():
 <h3>{t("Enriqueciendo el contenido con vídeo", "Enriching the content with video")}</h3>
 {media("hub-video.webp", t("Incrustar vídeos de YouTube y Vimeo", "Embedding YouTube and Vimeo videos"))}
 <p>{t("También añadimos la opción de incrustar vídeos de YouTube y Vimeo, con sus propios textos alternativos multiidioma.", "We also added the option to embed YouTube and Vimeo videos, with their own multilingual alt text.")}</p>""", "veis"),
-     (t("Estado del proyecto y próximos pasos", "Project status and next steps"), f"""{co(t("✅ El diseño final fue <strong>validado con el equipo de Back Office</strong> y me alegra decir que fue <strong>aprobado por completo</strong> tanto por el PM como por el equipo de desarrollo.", "✅ The final design was <strong>validated with the Back Office team</strong> and I’m happy to say it was <strong>fully approved</strong> by both the PM and the development team."), "callout--gris")}
-{co(t("🚀 Esperamos que este nuevo sistema <strong>reduzca el time-to-publish de los nuevos proyectos</strong> al <strong>ahorrar mucho tiempo</strong> tanto en <strong>gestionar</strong> las imágenes como en <strong>revisar</strong> el proyecto final.", "🚀 We expect this new system to <strong>reduce the time-to-publish of new projects</strong> by <strong>saving a lot of time</strong> both in <strong>managing</strong> images and in <strong>reviewing</strong> the final project."), "callout--gris")}
-{co(t("🛠 Está en el <strong>backlog de desarrollo</strong> y le seguiré de cerca para apoyar a los ingenieros cuando llegue el momento de construirlo.", "🛠 It is in the <strong>development backlog</strong> and I’ll follow it closely to support the engineers when it’s time to build it."), "callout--gris")}""", ""),
+     (t("Resultado", "Outcome"), f"""{co(t("✅ Diseño <strong>validado con el equipo de Back Office</strong> y <strong>aprobado por Producto y Desarrollo</strong>.", "✅ Design <strong>validated with the Back Office team</strong> and <strong>approved by Product and Development</strong>."))}
+{co(t("⏱️ Pensado para <strong>acortar el tiempo de publicación</strong> de cada proyecto: todas sus imágenes en un solo sitio, ordenadas y con su texto alternativo listo.", "⏱️ Designed to <strong>shorten the time to publish</strong> each project: all its images in one place, in order and with their alt text ready."), "callout--gris")}
+{co(t("🌐 Una <strong>única fuente de verdad</strong> para el texto alternativo en 7 idiomas, que mejora la accesibilidad y el SEO de cada proyecto.", "🌐 A <strong>single source of truth</strong> for alt text in 7 languages, improving the accessibility and SEO of every project."), "callout--gris")}""", ""),
     ]
     return caso("hub", t("Un único lugar para gestionar las imágenes de cada proyecto en el nuevo back office de CrowdFarming.", "A single place to manage the images of every project in CrowdFarming’s new back office."),
         metas("CrowdFarming (2025)", (t("Agrotech, E-commerce", "Agrotech, E-commerce"), "CMS, B2B Design", t("Equipo de desarrollo, equipo de Back Office", "Development team, Back Office team"))), S, "alerts")
@@ -554,8 +564,9 @@ def alertas():
 <h3>{t("Login y registro rápidos", "Quick login and sign-up")}</h3>
 {ul(t("Para habilitar estas nuevas funcionalidades de personalización, los usuarios primero <strong>necesitaban una cuenta</strong>. Esto exigía <strong>diseñar un flujo de login y registro rápido y fluido</strong>.", "To enable these new personalisation features, users first <strong>needed an account</strong>. This required <strong>designing a quick and smooth login and sign-up flow</strong>."), t("El objetivo era <strong>que este paso tuviera la mínima fricción posible</strong>, apareciendo en contexto cuando el usuario intenta guardar por primera vez un vehículo o una búsqueda.", "The goal was <strong>to make this step as frictionless as possible</strong>, appearing in context when the user tries to save a vehicle or a search for the first time."))}
 {media("alertas-login.webp", t("Flujo de login y registro rápidos", "Quick login and sign-up flow"))}""", ""),
-     (t("Conclusión y aprendizajes clave", "Conclusion and key learnings"), f"""{co(t("✅ El proyecto <strong>concluyó con un diseño completo y de alta fidelidad, listo para el handoff</strong> al equipo de desarrollo.", "✅ The project <strong>concluded with a complete, high-fidelity design, ready for handoff</strong> to the development team."), "callout--gris")}
-{co(t("🚫 Por desgracia, <strong>la empresa cesó su actividad antes de que esta funcionalidad pudiera implementarse</strong>.", "🚫 Unfortunately, <strong>the company ceased operations before this feature could be implemented</strong>."), "callout--gris")}""", "veis"),
+     (t("Resultado y aprendizajes", "Outcome and learnings"), f"""{co(t("✅ Entregué el <strong>diseño completo y en alta fidelidad</strong> de las tres funcionalidades, <strong>validado y listo para desarrollo</strong>.", "✅ I delivered the <strong>complete, high-fidelity design</strong> of all three features, <strong>validated and ready for development</strong>."))}
+{co(t("💡 Diseñar para una compra tan meditada me enseñó a pensar en un usuario que <strong>vuelve durante semanas</strong>, no en una sola visita: guardar, comparar y que la web te avise.", "💡 Designing for such a considered purchase taught me to think about a user who <strong>comes back over weeks</strong>, not a single visit: saving, comparing and getting notified."), "callout--gris")}
+<p>{t("Astara Store cerró antes de que llegara a desarrollarse.", "Astara Store closed before it could be built.")}</p>""", ""),
     ]
     return caso("alerts", t("Mejorar la búsqueda y el descubrimiento en un marketplace de coches y motos con tres funcionalidades clave.", "Improving search and discovery in a car and motorbike marketplace with three key features."),
         metas("Astara Store (2023)", (t("Auto-tech, Movilidad, E-commerce", "Auto-tech, Mobility, E-commerce"), "B2C Design, Search and Discovery", t("Product Management, equipo de desarrollo", "Product Management, development team"))), S, "fz")

@@ -85,19 +85,19 @@
 <section class="cs-section cs-section--veis"><div class="cs-wrap"><h2>El reto</h2>
 <p>El <strong>equipo web de CrowdFarming</strong> itera constantemente sobre cómo se muestran las imágenes. Por ejemplo, prueban a poner varias fotos dentro de una misma card o a añadir vídeos de YouTube a la página de producto.</p>
 <div class="duo"><figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-reto-1.webp" alt="Variante de card con varias fotos" loading="lazy"></div></figure><figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-reto-2.webp" alt="Página de producto con vídeo" loading="lazy"></div></figure></div>
-<div class="callout callout--aviso">🚨 El <strong>problema de fondo</strong>: la selección y el orden de las imágenes eran un proceso manual, <strong>desconectado del back office</strong>. Esto generaba dos problemas importantes: inconsistencias en los datos y <strong>retrasos significativos en la publicación de nuevos proyectos</strong>.</div>
+<div class="callout callout--aviso"><span class="callout__ico" aria-hidden="true">🚨</span>El <strong>problema de fondo</strong>: la selección y el orden de las imágenes eran un proceso manual, <strong>desconectado del back office</strong>. Esto generaba dos problemas importantes: inconsistencias en los datos y <strong>retrasos significativos en la publicación de nuevos proyectos</strong>.</div>
 </div></section>
 <section class="cs-section"><div class="cs-wrap"><h2>Punto de partida</h2>
 <p>Mi primer paso fue entender a fondo el problema y el escenario existente con el que tenía que trabajar. En FRP, un «Proyecto» es <strong>una agregación de otras entidades como Agricultores, Fincas y Productos</strong>. Muchas de estas entidades tienen <strong>sus propias imágenes</strong>, y cada imagen requiere <strong>texto alternativo en 7 idiomas distintos</strong>, lo que añadía complejidad.</p>
-<div class="callout callout--gris">📂 Un <strong>«Proyecto» es una agregación de varias entidades</strong> (p. ej., Agricultores, Fincas, Productos, etc.).</div>
-<div class="callout callout--gris">🖼️ Muchas de estas entidades <strong>tienen sus propias imágenes</strong>, y cada una necesita texto alternativo en 7 idiomas.</div>
+<div class="callout callout--gris"><span class="callout__ico" aria-hidden="true">📂</span>Un <strong>«Proyecto» es una agregación de varias entidades</strong> (p. ej., Agricultores, Fincas, Productos, etc.).</div>
+<div class="callout callout--gris"><span class="callout__ico" aria-hidden="true">🖼️</span>Muchas de estas entidades <strong>tienen sus propias imágenes</strong>, y cada una necesita texto alternativo en 7 idiomas.</div>
 <div class="duo"><figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-punto-partida-1.webp" alt="Entidades con sus propias imágenes" loading="lazy"></div><figcaption>Muchas de estas entidades tienen sus propias imágenes, y cada una necesita texto alternativo en 7 idiomas.</figcaption></figure><figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-punto-partida-2.webp" alt="Página de Proyecto anterior en FRP" loading="lazy"></div><figcaption>La página de Proyecto anterior en FRP. Los usuarios no podían ver todas las imágenes de un vistazo, ni editarlas o gestionar su orden.</figcaption></figure></div>
 </div></section>
-<section class="cs-section cs-section--fondito"><div class="cs-wrap"><h2>Investigación</h2>
+<section class="cs-section"><div class="cs-wrap"><h2>Investigación</h2>
 <p>Entrevisté a varios usuarios de nuestro equipo de back office para entender mejor sus necesidades e identificar nuevas oportunidades.</p>
 <p>Estos fueron los principales insights:</p>
 <ul><li>Poder <strong>ver todas las imágenes del proyecto en un solo lugar</strong></li><li>Poder <strong>añadir y eliminar imágenes</strong></li><li>Poder <strong>reordenar</strong> las imágenes</li><li>Poder diferenciar <strong>entre imágenes de card</strong> e <strong>imágenes de la página de producto</strong></li></ul>
-<div class="callout ">💡 Oportunidad: <strong>mejorar</strong> la experiencia de <strong>gestionar el texto alternativo multiidioma</strong>.</div>
+<div class="callout "><span class="callout__ico" aria-hidden="true">💡</span>Oportunidad: <strong>mejorar</strong> la experiencia de <strong>gestionar el texto alternativo multiidioma</strong>.</div>
 <figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-insights.webp" alt="Resumen de insights de la investigación" loading="lazy"></div></figure>
 <p>Con estos insights en mente, hice un <strong>benchmark</strong>. Analicé cómo resuelven problemas similares productos con galerías de imágenes complejas, como Shopify, WordPress y Squarespace.</p>
 </div></section>
@@ -106,32 +106,32 @@
 <p>Mi primera propuesta fue diseñar una card autónoma que permitiera a los usuarios <strong>subir varias imágenes a la vez</strong> y reordenarlas fácilmente.</p>
 <figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-ideacion.webp" alt="Primera propuesta: card autónoma de subida múltiple" loading="lazy"></div><figcaption>La primera propuesta fue diseñar una card autónoma que permitiera a los usuarios subir varias imágenes a la vez y reordenarlas fácilmente.</figcaption></figure>
 <h3>Restricciones y descubrimientos</h3>
-<div class="callout ">⛔ <strong>No era posible recortar una imagen después de subirla</strong> (esto crearía imágenes duplicadas). <strong>Requería un esfuerzo de desarrollo</strong> que quedaba fuera del alcance de este proyecto.</div>
-<div class="callout ">🖼️ La web de CrowdFarming utiliza <strong>otras dos proporciones que el recortador actual del back office no contemplaba</strong>.</div>
+<div class="callout "><span class="callout__ico" aria-hidden="true">⛔</span><strong>No era posible recortar una imagen después de subirla</strong> (esto crearía imágenes duplicadas). <strong>Requería un esfuerzo de desarrollo</strong> que quedaba fuera del alcance de este proyecto.</div>
+<div class="callout "><span class="callout__ico" aria-hidden="true">🖼️</span>La web de CrowdFarming utiliza <strong>otras dos proporciones que el recortador actual del back office no contemplaba</strong>.</div>
 </div></section>
-<section class="cs-section cs-section--veis"><div class="cs-wrap"><h2>La solución</h2>
+<section class="cs-section"><div class="cs-wrap"><h2>La solución</h2>
 <h3>Un único lugar para todas las imágenes del proyecto</h3>
 <figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-solucion-1.webp" alt="Todas las imágenes del proyecto en un solo lugar" loading="lazy"></div></figure>
 <ul><li>Ahora, al crear un proyecto, el sistema encuentra y muestra automáticamente todas las imágenes relacionadas.</li><li>Esto aporta visibilidad inmediata y crea una única fuente de verdad para todos los visuales del proyecto.</li></ul>
 <h3>La pestaña «Files»: funcionalidades clave</h3>
 <figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-files.webp" alt="Pestaña Files" loading="lazy"></div></figure>
 <ul><li>Introdujimos una <strong>pestaña «Files» donde los usuarios pueden subir fotos nuevas y eliminarlas</strong>.</li><li>Era importante <strong>diferenciar</strong> esta biblioteca maestra <strong>de las imágenes seleccionadas en la pestaña «Info»</strong>, que representan la selección final del proyecto.</li></ul>
-<div class="callout ">🛡️ Una decisión de diseño clave fue <strong>proteger los assets originales: las imágenes heredadas (identificadas con tags) no se pueden eliminar aquí</strong>, sino que deben gestionarse en su origen.</div>
+<div class="callout "><span class="callout__ico" aria-hidden="true">🛡️</span>Una decisión de diseño clave fue <strong>proteger los assets originales: las imágenes heredadas (identificadas con tags) no se pueden eliminar aquí</strong>, sino que deben gestionarse en su origen.</div>
 <h3>Editar imágenes de PDP/CARD y su orden</h3>
 <figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-modal.webp" alt="Modal de dos paneles para editar imágenes" loading="lazy"></div></figure>
 <p>Diseñé un <strong>modal de dos paneles</strong> para que la edición fuera intuitiva. A la derecha, los usuarios ven su biblioteca completa de imágenes disponibles. A la izquierda, construyen su galería seleccionada añadiendo imágenes de la biblioteca y luego simplemente arrastrando para reordenarlas o eliminarlas.</p>
 <h3>El flujo de subida y preparación</h3>
 <figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-subida.webp" alt="Flujo de subida y recorte" loading="lazy"></div></figure>
-<div class="callout ">🚧 <strong>Debido a las restricciones técnicas que mencioné</strong>, el flujo de subida se diseñó para <strong>imágenes individuales, con un recorte obligatorio</strong> en cada una.</div>
-<div class="callout ">🌐 Una decisión estratégica clave fue <strong>centralizar la gestión del texto alternativo</strong>. Quitamos esta responsabilidad de las entidades de origen (como Fincas o Productos) y convertimos al <strong>Proyecto en la única fuente de verdad</strong>. Esto da al equipo pleno control sobre la accesibilidad y el SEO específicos del proyecto.</div>
+<div class="callout "><span class="callout__ico" aria-hidden="true">🚧</span><strong>Debido a las restricciones técnicas que mencioné</strong>, el flujo de subida se diseñó para <strong>imágenes individuales, con un recorte obligatorio</strong> en cada una.</div>
+<div class="callout "><span class="callout__ico" aria-hidden="true">🌐</span>Una decisión estratégica clave fue <strong>centralizar la gestión del texto alternativo</strong>. Quitamos esta responsabilidad de las entidades de origen (como Fincas o Productos) y convertimos al <strong>Proyecto en la única fuente de verdad</strong>. Esto da al equipo pleno control sobre la accesibilidad y el SEO específicos del proyecto.</div>
 <h3>Enriqueciendo el contenido con vídeo</h3>
 <figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-video.webp" alt="Incrustar vídeos de YouTube y Vimeo" loading="lazy"></div></figure>
 <p>También añadimos la opción de incrustar vídeos de YouTube y Vimeo, con sus propios textos alternativos multiidioma.</p>
 </div></section>
-<section class="cs-section"><div class="cs-wrap"><h2>Estado del proyecto y próximos pasos</h2>
-<div class="callout callout--gris">✅ El diseño final fue <strong>validado con el equipo de Back Office</strong> y me alegra decir que fue <strong>aprobado por completo</strong> tanto por el PM como por el equipo de desarrollo.</div>
-<div class="callout callout--gris">🚀 Esperamos que este nuevo sistema <strong>reduzca el time-to-publish de los nuevos proyectos</strong> al <strong>ahorrar mucho tiempo</strong> tanto en <strong>gestionar</strong> las imágenes como en <strong>revisar</strong> el proyecto final.</div>
-<div class="callout callout--gris">🛠 Está en el <strong>backlog de desarrollo</strong> y le seguiré de cerca para apoyar a los ingenieros cuando llegue el momento de construirlo.</div>
+<section class="cs-section cs-section--fondito"><div class="cs-wrap"><h2>Resultado</h2>
+<div class="callout "><span class="callout__ico" aria-hidden="true">✅</span>Diseño <strong>validado con el equipo de Back Office</strong> y <strong>aprobado por Producto y Desarrollo</strong>.</div>
+<div class="callout callout--gris"><span class="callout__ico" aria-hidden="true">⏱️</span>Pensado para <strong>acortar el tiempo de publicación</strong> de cada proyecto: todas sus imágenes en un solo sitio, ordenadas y con su texto alternativo listo.</div>
+<div class="callout callout--gris"><span class="callout__ico" aria-hidden="true">🌐</span>Una <strong>única fuente de verdad</strong> para el texto alternativo en 7 idiomas, que mejora la accesibilidad y el SEO de cada proyecto.</div>
 </div></section>
 <a class="siguiente" href="alertas-favoritos"><small>Siguiente proyecto</small><span>Alertas, favoritos y búsquedas guardadas →</span></a>
 </main>

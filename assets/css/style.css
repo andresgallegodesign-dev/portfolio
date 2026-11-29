@@ -1090,3 +1090,24 @@ main:has(.contacto) + .pie { background: var(--fondito); border-top: 0; padding-
 /* Tarjetas de proyecto: una frase que da pie a lo que hay dentro del caso */
 .card__resumen { margin: 18px 0 0; max-width: 46ch; font-size: var(--fs-sm); line-height: 1.55; opacity: 0.8; text-wrap: pretty; }
 @media (max-width: 800px) { .card__resumen { margin-top: 12px; } }
+
+/* ── Casos de estudio, versión simplificada (29 nov 2026): fondo blanco y solo dos bloques con color
+   («El reto» en beige y «La solución» en verde); el resto de secciones se separan con una línea fina.
+   Los destacados son una caja discreta con fondo gris muy suave (blanco translúcido dentro de las secciones
+   de color, también en los problemas) y el emoji en su propia columna a la izquierda. ── */
+.cs-section { padding: clamp(40px, 6vw, 80px) 0; }
+.cs-section:not([class*="--"]) + .cs-section:not([class*="--"]) .cs-wrap::before { content: ""; display: block; height: 1px; background: rgba(33, 36, 39, 0.12); margin-bottom: clamp(12px, 2vw, 24px); }
+.cs-wrap .callout,
+.cs-section--veis .callout:not(.callout--aviso),
+.cs-section--fondito .callout:not(.callout--aviso) {
+  position: relative; isolation: isolate; max-width: 64ch; border-radius: 0; background: none;
+  padding: 20px 24px 20px 62px; line-height: 1.6;
+}
+.cs-wrap .callout__ico { position: absolute; left: 22px; top: 19px; font-size: 20px; line-height: 1.4; }
+.cs-wrap .callout::before { content: none; }
+.cs-wrap .callout,
+.cs-section--veis .callout:not(.callout--aviso),
+.cs-section--fondito .callout:not(.callout--aviso) { border-radius: 14px; background: rgba(33, 36, 39, 0.045); }
+.cs-section--veis .cs-wrap .callout, .cs-section--fondito .cs-wrap .callout { background: rgba(255, 255, 255, 0.6); }
+.cs-wrap strong { font-weight: 600; }
+@media (max-width: 560px) { .cs-wrap .callout { padding: 18px 18px 18px 52px; } .cs-wrap .callout__ico { left: 17px; top: 17px; font-size: 18px; } }
