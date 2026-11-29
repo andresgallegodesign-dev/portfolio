@@ -408,10 +408,12 @@ def caso(key, sub, meta, secciones, siguiente):
     m = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in meta)
     body = ""
     for titulo, cont, tono in secciones:
-        # Solo dos bloques cortos llevan color de fondo: «El reto» (beige) y el resultado final (verde); el resto va sobre blanco
-        tono = {"El reto": "veis", "The challenge": "veis",
-                "Impacto": "fondito", "Impact": "fondito", "Resultado": "fondito", "Outcome": "fondito",
-                "Resultado y aprendizajes": "fondito", "Outcome and learnings": "fondito"}.get(titulo, "")
+        # Solo dos bloques cortos llevan color de fondo: el del reto (beige) y el del resultado final (verde); el resto va sobre blanco.
+        # Se decide por palabras del título, así cualquier caso nuevo lo hereda («Contexto y reto», «Impacto y aprendizajes»…).
+        tl = titulo.lower()
+        tono = ("veis" if ("reto" in tl or "challenge" in tl)
+                else "fondito" if any(k in tl for k in ("resultado", "impacto", "outcome", "impact"))
+                else "")
         cls = "cs-section" + (f" cs-section--{tono}" if tono else "")
         body += f'<section class="{cls}"><div class="cs-wrap"><h2>{titulo}</h2>\n{cont}\n</div></section>\n'
     nx = P[siguiente]
