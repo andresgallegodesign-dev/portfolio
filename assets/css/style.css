@@ -1111,3 +1111,14 @@ main:has(.contacto) + .pie { background: var(--fondito); border-top: 0; padding-
 .cs-section--veis .cs-wrap .callout, .cs-section--fondito .cs-wrap .callout { background: rgba(255, 255, 255, 0.6); }
 .cs-wrap strong { font-weight: 600; }
 @media (max-width: 560px) { .cs-wrap .callout { padding: 18px 18px 18px 52px; } .cs-wrap .callout__ico { left: 17px; top: 17px; font-size: 18px; } }
+
+/* ── Tarjetas de proyecto (1 dic 2026): beige y gris alternos, imagen a un lado y al otro, portadas sin marco ── */
+.trabajos .card { --bg: var(--veis); }
+.trabajos .card:nth-child(even) { --bg: #efefed; }
+.card__media .media__box, .card__media .media__box.is-loaded { aspect-ratio: 4 / 3; background: none; border: 0; border-radius: 0; }
+.card__media .media__box img { height: 100%; object-fit: cover; }
+@media (min-width: 801px) {
+  .card { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr); }
+  .card:nth-child(even) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); }
+  .card:nth-child(even) .card__media { order: -1; }
+}
