@@ -50,6 +50,7 @@ def head(key, title, desc):
 <meta name="description" content="{desc}">
 <meta name="author" content="Andrés Gallego">
 <meta name="theme-color" content="#212427">
+<script>(function(){{var t;try{{t=localStorage.getItem("tema")}}catch(e){{}}document.documentElement.setAttribute("data-tema",t==="oscuro"?"oscuro":"claro")}})();</script>
 <link rel="canonical" href="{abs_url(key, L)}">
 <link rel="alternate" hreflang="es" href="{abs_url(key, "es")}">
 <link rel="alternate" hreflang="en" href="{abs_url(key, "en")}">
@@ -107,15 +108,23 @@ def nav(cur, key):
     lang_lbl = "Read this page in English" if L == "es" else "Leer esta página en español"
     lang_code = "en" if L == "es" else "es"
     lang_href = other_url(key)
+    # Interruptor claro / oscuro (el modo por defecto es claro; main.js guarda la elección)
+    sol = '<svg class="tema-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>'
+    luna = '<svg class="tema-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+    pista = luna.replace('class="tema-luna"', 'class="tema-switch__pista tema-luna"') + sol.replace('class="tema-sol"', 'class="tema-switch__pista tema-sol"')
+    tema_lbl = t("Modo oscuro", "Dark mode")
+    def tema_sw(cls):
+        return f'<button class="tema-switch {cls}" type="button" role="switch" aria-checked="false" aria-label="{tema_lbl}">{pista}<span class="tema-switch__bola">{luna}{sol}</span></button>'
     return f"""<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="trazo" x="-12%" y="-50%" width="124%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.06" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter><filter id="trazo-fino" x="-12%" y="-50%" width="124%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.08" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter><filter id="trazo-card" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter></svg>
 <nav class="site-nav" aria-label="{t("Principal", "Main")}">
   <a class="nav-name" href="{u("index")}">Andrés Gallego</a>
   <a class="nav-lang" href="{lang_href}" hreflang="{lang_code}" lang="{lang_code}" aria-label="{lang_lbl}">{lang_txt}</a>
+  {tema_sw("nav-tema")}
   <div class="m-cabecera">
     <a class="m-id" href="{u("index")}"><span class="m-foto"><img src="{PRE}assets/img/andres.jpg" alt=""></span><span class="m-nombre">Andrés Gallego</span></a>
     <div class="m-acciones">
+      {tema_sw("m-tema")}
       <a class="m-btn" href="mailto:andresgallego.design@gmail.com" aria-label="{t("Enviar un email a Andrés", "Email Andrés")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg></a>
-      <a class="m-btn" href="https://www.linkedin.com/in/andres-gallego/" target="_blank" rel="noopener" aria-label="{t("LinkedIn de Andrés", "Andrés on LinkedIn")}"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M5.2 9.2h3.1V19H5.2zM6.75 4.6a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10.4 9.2h3v1.35h.04c.42-.8 1.45-1.65 2.98-1.65 3.18 0 3.77 2.1 3.77 4.8V19h-3.1v-4.7c0-1.12-.02-2.56-1.56-2.56-1.56 0-1.8 1.22-1.8 2.48V19h-3.1z"/></svg></a>
       <a class="m-btn m-lang" href="{lang_href}" hreflang="{lang_code}" lang="{lang_code}" aria-label="{lang_lbl}">{lang_txt}</a>
     </div>
   </div>
@@ -126,6 +135,7 @@ def nav(cur, key):
     {a("nav-br", ("#contacto" if key in ("index", "about", "personal") else u("index") + "#contacto"), t("Contacto", "Contact"), "c")}
   </div>
 </nav>
+<button type="button" class="copiar-mail nav-mail" data-mail="andresgallego.design@gmail.com" data-ok="{t("¡Email copiado!", "Email copied!")}" aria-label="{t("Copiar email", "Copy email")}"><span class="contacto__mail">andresgallego.design@gmail.com</span><svg class="i-copiar" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
 """
 
 def media(file, alt, ratio="16 / 10", cap=None, cls="", style=""):

@@ -375,7 +375,8 @@
   }
 
   /* Botón de email: muestra la dirección con "Copiar" y "Abrir correo" (funciona aunque el móvil no tenga app de correo configurada). */
-  var btnMail = document.querySelector(".m-btn[href^='mailto:']");
+  var botonesMail = document.querySelectorAll(".m-btn[href^='mailto:']");
+  var btnMail = botonesMail[0];
   if (btnMail) {
     var dir = btnMail.getAttribute("href").replace("mailto:", "");
     var pop = document.createElement("div");
@@ -385,10 +386,10 @@
     document.body.appendChild(pop);
     var cierre = 0;
     function cerrar() { pop.hidden = true; clearTimeout(cierre); }
-    btnMail.addEventListener("click", function (e) {
+    botonesMail.forEach(function (bm) { bm.addEventListener("click", function (e) {
       e.preventDefault(); pop.hidden = !pop.hidden; clearTimeout(cierre);
       if (!pop.hidden) { pop.querySelector(".correo-pop__copiar").textContent = en ? "Copy" : "Copiar"; cierre = setTimeout(cerrar, 9000); }
-    });
+    }); });
     pop.querySelector(".correo-pop__copiar").addEventListener("click", function (e) {
       var b = e.currentTarget;
       function ok() { b.textContent = en ? "Copied!" : "¡Copiado!"; }
@@ -401,7 +402,7 @@
       }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(dir).then(ok, sel); else sel();
     });
-    document.addEventListener("click", function (e) { if (!pop.hidden && !pop.contains(e.target) && !btnMail.contains(e.target)) cerrar(); });
+    document.addEventListener("click", function (e) { if (!pop.hidden && !pop.contains(e.target) && ![].some.call(botonesMail, function (bm) { return bm.contains(e.target); })) cerrar(); });
     window.addEventListener("scroll", function () { if (!pop.hidden) cerrar(); }, { passive: true });
   }
   /* Email entero clicable: copia la dirección y muestra "Email copied!" un momento */
@@ -665,3 +666,54 @@
     t.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
   });
 })();
+
+/* Interruptor de modo claro / oscuro (el modo inicial lo pone un script en <head>; por defecto, claro) */
+(function () {
+  var r = document.documentElement, bs = document.querySelectorAll(".tema-switch");
+  if (!bs.length) return;
+  function pinta() {
+    var o = r.getAttribute("data-tema") === "oscuro";
+    bs.forEach(function (b) { b.setAttribute("aria-checked", o ? "true" : "false"); });
+  }
+  pinta();
+  /* Sonido de interruptor real, sintetizado sin archivos: un «clac» seco (ruido muy corto filtrado,
+     como el plástico) y un golpecito grave del mecanismo. Al encender suena un poco más agudo que al apagar. */
+  var ac = null, ruido = null;
+  function clic(oscuro) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === "suspended") ac.resume();
+      if (!ruido) {
+        ruido = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.03), ac.sampleRate);
+        var d = ruido.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 6);
+      }
+      var t0 = ac.currentTime + 0.005;
+      var n = ac.createBufferSource(); n.buffer = ruido;
+      var bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = oscuro ? 2600 : 3200; bp.Q.value = 1.2;
+      var gn = ac.createGain(); gn.gain.value = 0.09;
+      n.connect(bp).connect(gn).connect(ac.destination); n.start(t0);
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(oscuro ? 150 : 190, t0); o.frequency.exponentialRampToValueAtTime(70, t0 + 0.03);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.03, t0 + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.035);
+      o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + 0.04);
+    } catch (e) {}
+  }
+  bs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = r.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
+      r.setAttribute("data-tema", n);
+      try { localStorage.setItem("tema", n); } catch (e) {}
+      pinta();
+      clic(n === "oscuro");
+    });
+  });
+})();
+
+/* Email fijo del escritorio: mantiene su ancho mientras dice «¡Email copiado!», para que no dé saltos */
+document.querySelectorAll(".nav-mail").forEach(function (b) {
+  b.addEventListener("pointerdown", function () {
+    b.style.width = b.offsetWidth + "px";
+    clearTimeout(b.__ancho); b.__ancho = setTimeout(function () { b.style.width = ""; }, 2300);
+  });
+});

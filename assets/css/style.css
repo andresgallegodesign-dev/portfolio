@@ -1122,3 +1122,219 @@ main:has(.contacto) + .pie { background: var(--fondito); border-top: 0; padding-
   .card:nth-child(even) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); }
   .card:nth-child(even) .card__media { order: -1; }
 }
+
+/* ═══════════ Modo oscuro (1 dic 2026) ═══════════
+   Se activa con data-tema="oscuro" en <html>. Truco principal: se intercambian los tokens
+   (--negro pasa a ser el color del texto claro y --blanco el fondo oscuro), así casi todo lo
+   que ya usa variables cambia solo. Debajo, los sitios con colores escritos a mano. */
+:root[data-tema="oscuro"] {
+  --negro: #ece7df;          /* texto */
+  --blanco: #151718;         /* fondo de página */
+  --veis: #23201c;           /* beige → marrón muy oscuro y cálido */
+  --fondito: #18211f;        /* verde agua → verde casi negro */
+  --gris: #3b3f42;
+  --linea: rgba(236, 231, 223, 0.14);
+  --aviso: #2b1f22;
+  --oscuro-hondo: #0e1011;   /* secciones que ya eran negras (Sobre mí) */
+  --gris-tarjeta: #1d1f21;
+  color-scheme: dark;
+}
+:root[data-tema="oscuro"] body { background: var(--blanco); }
+
+/* Fondos blancos escritos a mano */
+[data-tema="oscuro"] .intro, [data-tema="oscuro"] .trabajos-banda, [data-tema="oscuro"] .pie,
+[data-tema="oscuro"] .detalle, [data-tema="oscuro"] .bio, [data-tema="oscuro"] .cierre-gris { background: var(--blanco); }
+
+/* Botones que eran negros con texto blanco: ahora claros con texto oscuro */
+[data-tema="oscuro"] .btn, [data-tema="oscuro"] .skip, [data-tema="oscuro"] .hero__ctas a:first-child,
+[data-tema="oscuro"] .enlace-cv, [data-tema="oscuro"] .correo-pop__abrir { color: var(--blanco); }
+@media (max-width: 800px) { [data-tema="oscuro"] body .site-nav .nav-pill a[aria-current="page"] { color: var(--blanco); } }
+[data-tema="oscuro"] .hero__ctas a:first-child:hover { background: transparent; }
+[data-tema="oscuro"] .hero__ctas a:last-child::before { background: rgba(21, 23, 24, 0.55); }
+[data-tema="oscuro"] .hero__ctas a:last-child:hover::before { background: rgba(236, 231, 223, 0.08); }
+[data-tema="oscuro"] .pie { border-top-color: var(--linea); }
+
+/* Portada: acuarela en versión nocturna */
+[data-tema="oscuro"] .hero { background: var(--blanco); }
+
+/* Ilustraciones de línea negra: se invierten (líneas claras) conservando el tono de los colores */
+[data-tema="oscuro"] .dibujo, [data-tema="oscuro"] .intro__dibujo, [data-tema="oscuro"] .cargando__cab {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+/* Imágenes y huecos */
+[data-tema="oscuro"] .media__box { background: rgba(236, 231, 223, 0.05); }
+[data-tema="oscuro"] .media__box:not(.is-loaded):not(.missing)::after { background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.08) 50%, transparent 70%); }
+
+/* Casos de estudio */
+[data-tema="oscuro"] .cs-section--veis .callout:not(.callout--aviso),
+[data-tema="oscuro"] .cs-section--fondito .callout:not(.callout--aviso) { background: rgba(236, 231, 223, 0.06); }
+[data-tema="oscuro"] .siguiente { background: var(--oscuro-hondo); color: var(--negro); }
+
+/* Correo emergente */
+[data-tema="oscuro"] .correo-pop { background: rgba(29, 31, 33, 0.96); border-color: var(--linea); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5); }
+[data-tema="oscuro"] .correo-pop__copiar { background: transparent; }
+[data-tema="oscuro"] .correo-pop__copiar::before { background: transparent; border-color: var(--negro); }
+
+/* Sobre mí: las secciones que ya eran negras pasan a un negro más hondo */
+[data-tema="oscuro"] .musica, [data-tema="oscuro"] .bio, [data-tema="oscuro"] .detalle, [data-tema="oscuro"] .cierre-gris { background: var(--oscuro-hondo); color: var(--negro); }
+
+/* Menú móvil */
+@media (max-width: 800px) {
+  [data-tema="oscuro"] .nav-pill::before { background: rgba(29, 31, 33, 0.9) !important; border-color: rgba(236, 231, 223, 0.4) !important; }
+}
+[data-tema="oscuro"] .dibujo--hero, [data-tema="oscuro"] .journey__cabeza .journey__dibujo { mix-blend-mode: screen; }
+[data-tema="oscuro"] .hero__ctas a:last-child::before { background: transparent; border-color: var(--negro); }
+/* Sobre mí ya era oscura: se queda casi igual, sobre un negro algo más hondo */
+[data-tema="oscuro"] .sobre, [data-tema="oscuro"] .sobre-bloque, [data-tema="oscuro"] .detalle .journey__cabeza,
+[data-tema="oscuro"] .detalle .parada__punto { background: var(--oscuro-hondo); }
+[data-tema="oscuro"] .bio .enlace-cv, [data-tema="oscuro"] .musica .musica__otra { color: var(--negro); }
+[data-tema="oscuro"] .bio .dibujo, [data-tema="oscuro"] .sobre .dibujo { filter: none; }
+[data-tema="oscuro"] .site-nav .m-cabecera .m-btn::before { border-color: rgba(236, 231, 223, 0.45); background: rgba(21, 23, 24, 0.7); }
+
+/* Interruptor claro / oscuro, al lado del EN */
+.tema-switch {
+  position: relative; display: inline-flex; align-items: center; width: 52px; height: 28px; padding: 0;
+  border: 0; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; flex: none;
+}
+.tema-switch::before { content: ""; position: absolute; inset: 0; border-radius: 999px; border: 1.5px solid currentColor; filter: url(#trazo-fino); transition: background-color .2s; }
+.tema-switch__bola {
+  position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%;
+  background: currentColor; transition: transform .3s cubic-bezier(.3, .7, .3, 1);
+}
+[data-tema="oscuro"] .tema-switch__bola { transform: translateX(24px); }
+.tema-switch__bola { display: grid; place-items: center; }
+.tema-switch__bola svg { grid-area: 1 / 1; width: 13px; height: 13px; color: var(--blanco); transition: opacity .3s, transform .3s; }
+.nav-tema .tema-switch__bola svg { color: #000; }
+.tema-switch__bola .tema-luna { opacity: 0; transform: rotate(-40deg); }
+[data-tema="oscuro"] .tema-switch__bola .tema-sol { opacity: 0; transform: rotate(40deg); }
+[data-tema="oscuro"] .tema-switch__bola .tema-luna { opacity: 1; transform: none; }
+.site-nav .nav-tema { position: fixed; z-index: 50; top: var(--nav-y); left: calc(50% + 170px); margin-top: 16px; color: #fff; mix-blend-mode: difference; }
+.site-nav .m-cabecera .m-tema { color: var(--negro); align-self: center; }
+@media (max-width: 800px) { .site-nav .nav-tema { display: none; } }
+@media (min-width: 801px) { .site-nav .m-tema { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tema-switch__bola { transition: none; } }
+[data-tema="oscuro"] .hero__ctas a:last-child { background: transparent !important; color: var(--negro); }
+[data-tema="oscuro"] .cargando { background: var(--blanco); }
+[data-tema="oscuro"] .cargando__puntos i { background: var(--negro); }
+
+@media (max-width: 800px) {
+  .site-nav .m-cabecera .m-foto { display: none; }
+  .m-tema.tema-switch { width: 68px; height: 38px; }
+  .m-tema .tema-switch__bola { top: 5px; left: 5px; width: 28px; height: 28px; }
+  [data-tema="oscuro"] .m-tema .tema-switch__bola { transform: translateX(30px); }
+  .m-tema .tema-switch__bola svg { width: 15px; height: 15px; }
+  /* el mismo fondo y borde que los botones redondos, para que se vea sobre cualquier fondo */
+  .m-tema.tema-switch::before { border: 1.5px solid rgba(33, 36, 39, 0.5); background: rgba(255, 255, 255, 0.7); filter: url(#trazo-fino); }
+  .site-nav .m-cabecera .m-tema { color: #212427; }
+  .m-tema .tema-switch__bola svg { color: #fff; }
+  [data-tema="oscuro"] .m-tema.tema-switch::before { border-color: rgba(236, 231, 223, 0.45); background: rgba(21, 23, 24, 0.7); }
+  [data-tema="oscuro"] .site-nav .m-cabecera .m-tema { color: #ece7df; }
+  [data-tema="oscuro"] .m-tema .tema-switch__bola svg { color: #151718; }
+}
+/* Acuarela del hero en oscuro: la misma imagen invertida y suavizada */
+[data-tema="oscuro"] .hero::before { display: block; filter: invert(1) hue-rotate(180deg) saturate(.7) brightness(1.1); opacity: .45; }
+/* Tarjetas en oscuro: todas del mismo verde casi negro que el contacto y el pie */
+[data-tema="oscuro"] .trabajos .card, [data-tema="oscuro"] .trabajos .card:nth-child(even) { --bg: var(--fondito); }
+/* Interruptor: el icono del otro modo se ve en el hueco libre */
+.tema-switch__pista { position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; opacity: .55; transition: opacity .3s; }
+.tema-switch__pista.tema-luna { right: 7px; }
+.tema-switch__pista.tema-sol { left: 7px; opacity: 0; }
+[data-tema="oscuro"] .tema-switch__pista.tema-luna { opacity: 0; }
+[data-tema="oscuro"] .tema-switch__pista.tema-sol { opacity: .55; transform: none; }
+
+@media (max-width: 800px) { .m-tema .tema-switch__pista { width: 14px; height: 14px; margin-top: -7px; } .m-tema .tema-switch__pista.tema-luna { right: 11px; } .m-tema .tema-switch__pista.tema-sol { left: 11px; } }
+
+/* Cabecera móvil al volver a aparecer tras el scroll */
+@media (max-width: 800px) {
+  html[data-tema="oscuro"].cab-fondo .m-cabecera { background: rgba(21, 23, 24, 0.86); box-shadow: 0 1px 0 rgba(236, 231, 223, 0.1); }
+}
+/* Destacados de los casos en oscuro: caja apenas más clara que el fondo, en cualquier sección */
+[data-tema="oscuro"] .cs-wrap .callout,
+[data-tema="oscuro"] .cs-section--veis .cs-wrap .callout,
+[data-tema="oscuro"] .cs-section--fondito .cs-wrap .callout { background: rgba(236, 231, 223, 0.07); }
+
+/* ═══════════ Navegación de escritorio (2 dic 2026): barra arriba que se esconde al bajar ═══════════
+   Sustituye a los enlaces en las cuatro esquinas. Orden como en el móvil: Proyectos, Personal, Sobre mí;
+   luego EN y el interruptor. El email va en un botón redondo fijo abajo a la derecha. */
+@media (min-width: 801px) {
+  .site-nav {
+    position: fixed; z-index: 50; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; gap: 30px; padding: 18px var(--edge);
+    color: var(--negro); pointer-events: none;
+    transition: top .38s cubic-bezier(.2, .7, .2, 1), background-color .25s, box-shadow .25s;
+  }
+  .site-nav > *, .site-nav .nav-pill a { pointer-events: auto; }
+  .site-nav a, .site-nav .nav-tema {
+    position: static; transform: none; margin: 0; padding: 4px 0; mix-blend-mode: normal; color: inherit;
+  }
+  .site-nav .nav-name { font-size: 21px; margin-right: auto; transform: none; }
+  .nav-pill { order: 1; display: flex; align-items: center; gap: 30px; }
+  .site-nav .nav-pill a { font-size: 17px; }
+  .nav-pill .nav-tl { order: 1; } .nav-pill .nav-bl { order: 2; } .nav-pill .nav-tr { order: 3; }
+  .nav-pill .nav-br { display: none; }
+  .site-nav .nav-lang, .site-nav .nav-tema { position: relative; top: auto; left: auto; right: auto; bottom: auto; margin: 0; }
+  /* EN del mismo tamaño que el interruptor */
+  .site-nav .nav-lang { order: 2; display: grid; place-items: center; width: 52px; height: 28px; padding: 0; font-size: 13px; }
+  .site-nav .nav-tema { order: 3; padding: 0; }
+  .nav-tema .tema-switch__bola svg { color: var(--blanco); }
+  html.cab-fondo .site-nav { background: rgba(255, 255, 255, 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgba(33, 36, 39, 0.08); }
+  html[data-tema="oscuro"].cab-fondo .site-nav { background: rgba(21, 23, 24, 0.86); box-shadow: 0 1px 0 rgba(236, 231, 223, 0.1); }
+  /* se esconde moviendo top */
+  html.cab-oculta .site-nav { top: -90px; }
+  /* Sobre mí empieza en oscuro: arriba del todo, la barra va en claro */
+  html:not(.cab-fondo):not([data-tema="oscuro"]) body:has(.sobre-bloque) .site-nav { color: #fff; }
+  html:not(.cab-fondo):not([data-tema="oscuro"]) body:has(.sobre-bloque) .nav-tema .tema-switch__bola svg { color: #212427; }
+
+  /* Email: pastilla fija abajo a la derecha con la dirección a la vista; al pulsar se copia (no abre el correo) */
+  .nav-mail.copiar-mail {
+    position: fixed; z-index: 50; left: var(--edge); bottom: var(--edge); margin: 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+    transition: transform .2s ease, color .25s ease;
+    font-family: var(--font-ui); font-size: 12.5px; line-height: 1.2; color: var(--negro); opacity: .85; isolation: isolate;
+  }
+  .nav-mail .contacto__mail { margin: 0; user-select: all; }
+  .nav-mail svg { width: 13px; height: 13px; flex: none; opacity: .75; }
+  .nav-mail.copiar-mail:hover, .nav-mail.copiado { opacity: 1; }
+  .nav-mail::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 999px; border: 1px solid rgba(33, 36, 39, 0.35); background: rgba(255, 255, 255, 0.78); filter: url(#trazo-fino); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .2s; }
+  .nav-mail.copiar-mail:hover, .nav-mail.copiar-mail:focus-visible { background: none; }
+  .nav-mail::before { transition: background-color .25s ease, border-color .25s ease, transform .2s ease; }
+  /* Hover: sube un poco y el borde se marca, en claro y en oscuro */
+  .nav-mail.copiar-mail:hover { transform: translateY(-2px); }
+  .nav-mail:hover::before { background: #fff; border-color: rgba(33, 36, 39, 0.85); }
+  .nav-mail:hover svg { opacity: 1; }
+  /* Al copiar: la pastilla se rellena con el color del texto, da un pequeño latido y el check se dibuja */
+  .nav-mail.copiado { color: var(--blanco); animation: copiado-latido .45s cubic-bezier(.3, .7, .3, 1.4); }
+  .nav-mail.copiado::before { background: var(--negro); border-color: var(--negro); }
+  .nav-mail.copiado .i-ok path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: copiado-check .4s .1s ease-out forwards; }
+  .nav-mail.copiado svg { opacity: 1; }
+  [data-tema="oscuro"] .nav-mail::before { border-color: rgba(236, 231, 223, 0.4); background: rgba(21, 23, 24, 0.82); }
+  [data-tema="oscuro"] .nav-mail:hover::before { background: #232628; border-color: rgba(236, 231, 223, 0.85); }
+  [data-tema="oscuro"] .nav-mail.copiado::before { background: var(--negro); border-color: var(--negro); }
+
+  /* Portada: algo más baja que la pantalla, para que asome el siguiente bloque (como en el móvil) */
+  .hero { height: 82svh; min-height: 540px; }
+}
+@media (max-width: 800px) { .nav-mail { display: none; } }
+/* El email se esconde junto con la barra al bajar leyendo, y vuelve con ella al subir */
+@media (min-width: 801px) {
+  .nav-mail.copiar-mail { transition: transform .2s ease, color .25s ease, opacity .3s ease, translate .38s cubic-bezier(.2, .7, .2, 1); }
+  html.cab-oculta .nav-mail.copiar-mail { opacity: 0; translate: 0 16px; pointer-events: none; }
+}
+@keyframes copiado-latido { 0% { transform: scale(1); } 35% { transform: scale(.95); } 100% { transform: scale(1); } }
+@keyframes copiado-check { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .nav-mail.copiado, .nav-mail.copiado .i-ok path { animation: none; stroke-dashoffset: 0; } }
+
+/* Cabecera de escritorio: mismo hover en EN y en el interruptor, se vea sobre el fondo que se vea */
+@media (min-width: 801px) {
+  .site-nav .nav-lang::before, .site-nav .nav-tema::before { transition: background-color .2s; }
+  .site-nav .nav-lang:hover::before, .site-nav .nav-tema:hover::before,
+  .site-nav .nav-lang:focus-visible::before, .site-nav .nav-tema:focus-visible::before { background: color-mix(in srgb, currentColor 14%, transparent); }
+  .site-nav .nav-pill a { text-decoration-thickness: 1px; }
+  .site-nav .nav-pill a:hover, .site-nav .nav-pill a[aria-current="page"] { text-decoration-thickness: 2px; }
+}
+/* Interruptor y EN juntos, primero el interruptor y algo separados del menú */
+@media (min-width: 801px) {
+  .site-nav .nav-tema { order: 2; margin-left: 16px; }
+  .site-nav .nav-lang { order: 3; margin-left: -20px; }
+}
