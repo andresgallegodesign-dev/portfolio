@@ -1338,3 +1338,31 @@ main:has(.contacto) + .pie { background: var(--fondito); border-top: 0; padding-
   .site-nav .nav-tema { order: 2; margin-left: 16px; }
   .site-nav .nav-lang { order: 3; margin-left: -20px; }
 }
+
+/* Farmeneur, sección La marca: el logo y sus variantes sobre fondos */
+.marca-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0}
+.marca-tile{aspect-ratio:16/10;border-radius:14px;display:grid;place-items:center;padding:10% 12%}
+.marca-tile img{width:100%;height:auto;display:block}
+.marca-tile--claro{box-shadow:inset 0 0 0 1px rgba(33,36,39,.14)}
+@media (max-width:600px){.marca-grid{grid-template-columns:1fr}}
+
+/* Farmeneur, landings: ventana de navegador con la página haciendo scroll sola */
+.nav-mock__win { border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(33, 36, 39, 0.12), 0 18px 40px -20px rgba(0, 0, 0, 0.35); }
+.nav-mock__bar { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 12px; background: #eceef0; border-bottom: 1px solid rgba(33, 36, 39, 0.08); }
+.nav-mock__dots { display: flex; gap: 6px; flex: none; }
+.nav-mock__dots i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.nav-mock__dots i:nth-child(2) { background: #febc2e; }
+.nav-mock__dots i:nth-child(3) { background: #28c840; }
+.nav-mock__url { flex: 1; min-width: 0; margin-right: 46px; height: 22px; border-radius: 6px; background: #fff; font-family: var(--font-ui); font-size: 12px; line-height: 22px; text-align: center; color: rgba(33, 36, 39, 0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-mock__view { aspect-ratio: 16 / 10; overflow: hidden; }
+.nav-mock__view img { display: block; width: 100%; height: auto; animation: nav-scroll 22s ease-in-out infinite; }
+.nav-mock + .nav-mock .nav-mock__view img { animation-delay: 3s; }
+.nav-mock:hover .nav-mock__view img { animation-play-state: paused; }
+@keyframes nav-scroll { 0%, 8% { transform: translateY(0); } 46%, 54% { transform: translateY(var(--sube)); } 92%, 100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .nav-mock__view { overflow-y: auto; } .nav-mock__view img { animation: none; } }
+/* Capturas fijas dentro de la ventana de navegador */
+.nav-mock--fija .media__box { border-radius: 0; }
+/* Farmeneur en modo oscuro: la barra del navegador también se oscurece (las capturas siguen siendo claras) */
+[data-tema="oscuro"] .nav-mock__win { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 18px 40px -20px rgba(0, 0, 0, 0.6); }
+[data-tema="oscuro"] .nav-mock__bar { background: #2b2d30; border-bottom-color: rgba(255, 255, 255, 0.08); }
+[data-tema="oscuro"] .nav-mock__url { background: #1d1f21; color: rgba(255, 255, 255, 0.65); }

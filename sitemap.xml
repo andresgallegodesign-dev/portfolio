@@ -72,4 +72,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://andresgallego.com/alertas-favoritos"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://andresgallego.com/en/alerts-favourites"/>
   </url>
+  <url>
+    <loc>https://andresgallego.com/farmeneur</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://andresgallego.com/farmeneur"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andresgallego.com/en/farmeneur"/>
+  </url>
+  <url>
+    <loc>https://andresgallego.com/en/farmeneur</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://andresgallego.com/farmeneur"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andresgallego.com/en/farmeneur"/>
+  </url>
 </urlset>

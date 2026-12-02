@@ -20,7 +20,11 @@ FILES = {
     "fz":       {"es": "farmerzone-pagos.html",   "en": "farmerzone-payouts.html"},
     "hub":      {"es": "hub-imagenes.html",       "en": "central-image-hub.html"},
     "alerts":   {"es": "alertas-favoritos.html",  "en": "alerts-favourites.html"},
+    "fe":       {"es": "farmeneur.html",          "en": "farmeneur.html"},
 }
+# Páginas en borrador: se generan (con noindex), pero no salen en la portada ni en el sitemap
+BORRADORES = set()
+NOINDEX = '\n<meta name="robots" content="noindex">'
 def f(key): return FILES[key][L]   # nombre del archivo que se escribe (con .html)
 def limpia(key, lang):
     """Dirección sin .html (GitHub Pages sirve /sobre-mi como sobre-mi.html); la portada es la carpeta."""
@@ -48,7 +52,7 @@ def head(key, title, desc):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="author" content="Andrés Gallego">
+<meta name="author" content="Andrés Gallego">{NOINDEX if key in BORRADORES else ''}
 <meta name="theme-color" content="#212427">
 <script>(function(){{var t;try{{t=localStorage.getItem("tema")}}catch(e){{}}document.documentElement.setAttribute("data-tema",t==="oscuro"?"oscuro":"claro")}})();</script>
 <link rel="canonical" href="{abs_url(key, L)}">
@@ -146,6 +150,14 @@ def media(file, alt, ratio="16 / 10", cap=None, cls="", style=""):
 
 def duo(a, b): return f'<div class="duo">{a}{b}</div>'
 
+def pantalla(file, alt, ratio="16 / 10", cap=None, url="farmeneur.com"):
+    """Captura de una pantalla dentro de una ventana de navegador (sin animación)."""
+    fc = f"<figcaption>{cap}</figcaption>" if cap else ""
+    return (f'<figure class="media nav-mock nav-mock--fija"><div class="nav-mock__win">'
+            f'<div class="nav-mock__bar" aria-hidden="true"><span class="nav-mock__dots"><i></i><i></i><i></i></span><span class="nav-mock__url">{url}</span></div>'
+            f'<div class="media__box" style="--ratio:{ratio}"><img src="{PRE}assets/img/{file}" alt="{alt}" loading="lazy"></div>'
+            f'</div>{fc}</figure>')
+
 def foot():
     return f"""<footer class="pie"><p>© 2026 Andrés Gallego · {t("Product designer en Madrid", "Product designer in Madrid")}</p></footer>
 </body>
@@ -167,6 +179,10 @@ def contacto():
 
 def proyectos():
     return [
+        dict(key="fe", titulo="Farmeneur", empresa="CrowdFarming", ano="2025",
+             tags=["B2B Design", "Branding", "Design System"], img="farmeneur-portada.webp", tarjeta="tarjeta-farmeneur.webp",
+             portada=t("Portada de Farmeneur", "Cover of Farmeneur"),
+             resumen=t("Una plataforma para que los agricultores gestionen su finca y sus servicios en un solo lugar. Como único diseñador, me encargué de todo desde cero: la marca, el producto y las landings.", "A platform for farmers to manage their farm and services in one place. As the sole designer, I took care of everything from scratch: the brand, the product and the landing pages.")),
         dict(key="fz", titulo=t("Pagos de FarmerZone", "FarmerZone Payouts"), empresa="CrowdFarming", ano="2024",
              tags=["B2B Design", "Partner Portal"], img="farmerzone-portada.webp", tarjeta="tarjeta-farmerzone.webp",
              portada=t("Portada de Pagos de FarmerZone", "Cover of FarmerZone Payouts"),
@@ -189,6 +205,7 @@ ARROW = '<svg class="hero__arrow" viewBox="0 0 30 70" fill="none" stroke="curren
 def index():
     cards = ""
     for p in proyectos():
+        if p["key"] in BORRADORES: continue
         # Color de fondo y lado de la imagen: alternos, desde style.css (nth-child)
         tags = "".join(f'<li class="chip">{x}</li>' for x in p["tags"])
         cards += f"""    <article class="card reveal">
@@ -581,7 +598,78 @@ def alertas():
 <p>{t("Astara Store cerró antes de que llegara a desarrollarse.", "Astara Store closed before it could be built.")}</p>""", ""),
     ]
     return caso("alerts", t("Mejorar la búsqueda y el descubrimiento en un marketplace de coches y motos con tres funcionalidades clave.", "Improving search and discovery in a car and motorbike marketplace with three key features."),
-        metas("Astara Store (2023)", (t("Auto-tech, Movilidad, E-commerce", "Auto-tech, Mobility, E-commerce"), "B2C Design, Search and Discovery", t("Product Management, equipo de desarrollo", "Product Management, development team"))), S, "fz")
+        metas("Astara Store (2023)", (t("Auto-tech, Movilidad, E-commerce", "Auto-tech, Mobility, E-commerce"), "B2C Design, Search and Discovery", t("Product Management, equipo de desarrollo", "Product Management, development team"))), S, "fe")
+
+def pend(es, en):
+    """Hueco pendiente de completar con Andrés (solo en borradores)."""
+    return co("✏️ <strong>" + t("Pendiente", "To do") + ":</strong> " + t(es, en), "callout--aviso")
+
+def tile(svg, bg, alt, cls=""):
+    """Logo de Farmeneur sobre un fondo de color (sección La marca)."""
+    return (f'<div class="marca-tile {cls}" style="background:{bg}">'
+            f'<img src="{PRE}assets/img/farmeneur/{svg}" alt="{alt}" loading="lazy"></div>')
+
+def navegador(img, url, alt, w, h, cap):
+    """Página larga dentro de una ventana de navegador que hace scroll sola (sección La marca)."""
+    sube = round((1 - 0.625 * w / h) * 100, 2)  # cuánto sube la imagen para llegar al final (visor 16:10)
+    return (f'<figure class="media nav-mock"><div class="nav-mock__win">'
+            f'<div class="nav-mock__bar" aria-hidden="true"><span class="nav-mock__dots"><i></i><i></i><i></i></span><span class="nav-mock__url">{url}</span></div>'
+            f'<div class="nav-mock__view"><img src="{PRE}assets/img/farmeneur/{img}" alt="{alt}" loading="lazy" style="--sube:-{sube}%"></div>'
+            f'</div><figcaption>{cap}</figcaption></figure>')
+
+def farmeneur():
+    S = [
+     (t("Contexto", "Context"), f"""<p>{t("CrowdFarming nació en 2018 como un canal de venta directa con precio justo. Hoy, junto a La Ruche qui dit Oui !, más de 3.500 productores venden a través de su red.", "CrowdFarming was born in 2018 as a direct sales channel with fair prices. Today, together with La Ruche qui dit Oui !, more than 3,500 producers sell through its network.")}</p>
+<p>{t("Farmeneur (<em>farmer</em> + <em>entrepreneur</em>) arrancó a principios de 2025 como una cooperativa digital: cada finca mantiene su independencia, pero comparte herramientas, mejores condiciones e infraestructura. Me incorporé desde el primer día como único diseñador, a cargo de la marca, la plataforma, los productos y las landings. Antes de diseñar nada, había que entender qué le faltaba de verdad al agricultor.","Farmeneur (<em>farmer</em> + <em>entrepreneur</em>) kicked off in early 2025 as a digital cooperative: every farm keeps its independence, but shares tools, better terms and infrastructure. I joined from day one as the sole designer, in charge of the brand, the platform, the products and the landing pages. Before designing anything, we had to understand what farmers were really missing.")}</p>""", ""),
+     (t("El reto", "The challenge"), f"""<p>{t("Los más de 20 agrónomos de CrowdFarming volvían de las fincas con lo mismo: el precio justo ayuda, pero <strong>no arregla el resto del día del agricultor</strong>. El papeleo, los seguros, la financiación o los datos del suelo seguían repartidos en herramientas pensadas para otros sectores.", "CrowdFarming’s 20+ agronomists kept coming back from farms with the same message: the fair price helps, but <strong>it doesn’t fix the rest of the farmer’s day</strong>. Paperwork, insurance, financing and soil data were still scattered across tools built for other industries.")}</p>
+{co(t("🎯 Una sola plataforma para la finca y sus servicios, propios o de terceros, que <strong>centralice la información</strong> para después poder ofrecérsela a partners.", "🎯 A single platform for the farm and its services, ours or third-party, that <strong>brings the information together</strong> so it can later be offered to partners."))}""", ""),
+     (t("Investigación", "Research"), f"""<p>{t("En un discovery con el equipo mapeamos las necesidades del agricultor (gestionar la finca, vender, el papeleo, el dinero) y revisamos herramientas de la competencia. Casi todo se resolvía con aplicaciones sueltas, cada una con su acceso y su pago. Luego, en un taller, bajamos los primeros conceptos a cartulina.", "In a discovery session with the team we mapped the farmer’s needs (running the farm, selling, paperwork, money) and reviewed competitor tools. Almost everything was solved with separate apps, each with its own login and fee. Then, in a workshop, we put the first concepts on poster board.")}</p>
+{co(t("💡 Una nota lo resumía todo: <strong>«Digital one in all»</strong>. Toda la información en un mismo sitio.", "💡 One sticky note summed it all up: <strong>“Digital one in all”</strong>. All the information in one place."), "callout--gris")}
+{duo(media("farmeneur/discovery.jpg", t("Sesión de discovery con pósits y revisión de una herramienta del mercado", "Discovery session with sticky notes and review of a market tool"), ratio="2368 / 1248", cap=t("Discovery y revisión de la competencia", "Discovery and competitor review")), media("farmeneur/workshop.jpg", t("Cartulinas del taller con conceptos de Farmeneur", "Workshop posters with Farmeneur concepts"), ratio="1760 / 1216", cap=t("Taller: los primeros conceptos", "Workshop: the first concepts")))}""", ""),
+     (t("La marca", "The brand"), f"""<p>{t("Lo primero fue la identidad. Buscaba un logo sencillo, que funcionara bien dentro de la plataforma y diera juego para las comunicaciones. La «F» se construye con piezas que se unen, como las que forman Farmeneur: sus servicios, sus agricultores, sus partes.", "The identity came first. I wanted a simple logo that worked well inside the platform and gave room for communications. The “F” is built from pieces that come together, like the ones that make up Farmeneur: its services, its farmers, its parts.")}</p>
+<div class="marca-grid">{tile("logo.svg", "#ffffff", t("Logotipo de Farmeneur en positivo", "Farmeneur logo, positive"), "marca-tile--claro")}{tile("logo-blanco.svg", "#004B23", t("Logotipo de Farmeneur sobre verde oscuro", "Farmeneur logo on dark green"))}</div>
+<p>{t("La identidad llegó también a las landings, que diseñé de principio a fin: la de farmeneur.com, que presenta la plataforma, y la de captación para vender en CrowdFarming.", "The identity also carried over to the landing pages, which I designed end to end: farmeneur.com, which introduces the platform, and the acquisition page for selling on CrowdFarming.")}</p>
+{duo(navegador("landing-farmeneur.jpg", "farmeneur.com", t("Landing principal de farmeneur.com", "farmeneur.com main landing page"), 1200, 4445, t("farmeneur.com: la plataforma que entiende tu finca", "farmeneur.com: the platform that understands your farm")), navegador("landing-crowdfarming.jpg", "farmeneur.com/es/crowdfarming", t("Landing «Vende en CrowdFarming» con los pasos para empezar a vender", "“Sell on CrowdFarming” landing page with the steps to start selling"), 1200, 3270, t("Vender en CrowdFarming empieza por registrarse en Farmeneur", "Selling on CrowdFarming starts with signing up to Farmeneur")))}""", ""),
+     (t("La plataforma", "The platform"), f"""<p>{t("Farmeneur es <strong>una plataforma que reúne varios productos</strong>, propios y de partners: todos comparten la misma interfaz y giran alrededor de la finca. Es una web responsive: funciona en el móvil, la tablet y el ordenador, aunque las partes más densas, como las tablas, están pensadas sobre todo para escritorio.","Farmeneur is <strong>one platform that brings several products together</strong>, ours and partners’: they all share the same interface and revolve around the farm. It’s a responsive web app: it works on mobile, tablet and desktop, although the densest parts, like tables, are designed mainly for desktop.")}</p>
+<p>{t("Además, está disponible en cinco idiomas (español, inglés, francés, alemán e italiano), y me encargué de gestionar todos sus textos y traducciones en Lokalise.", "It’s also available in five languages (Spanish, English, French, German and Italian), and I managed all its copy and translations in Lokalise.")}</p>
+<h3>{t("Una estructura para muchas fincas y muchos productos", "A structure for many farms and many products")}</h3>
+<p>{t("La navegación tiene dos niveles. Arriba, lo que es común a toda la plataforma: a la izquierda, la organización, que es el negocio del agricultor y puede tener varias fincas; desde ahí se cambia de organización y se gestionan su equipo y sus ajustes. Ese mismo selector resolvía el acceso de los superusuarios, como el equipo de CrowdFarming, que podían entrar en la organización de cualquier agricultor sin cuentas aparte. A la derecha, la cuenta personal y el idioma. Debajo, cada herramienta tiene su propio menú lateral y un acceso de vuelta al inicio, y el lanzador de arriba (el icono de cuadrícula) permite saltar de una a otra desde cualquier pantalla. El lanzador solo muestra los productos a los que tiene acceso cada usuario: si un agricultor no ha contratado AgriFactu, no le aparece.","Navigation has two levels. At the top, everything shared across the platform: on the left, the organisation, which is the farmer’s business and can hold several farms; from there you switch organisation and manage its team and settings. The same switcher also solved access for superusers, such as the CrowdFarming team, who could enter any farmer’s organisation without separate accounts. On the right, the personal account and language. Below, each tool has its own side menu and a way back to home, and the launcher at the top (the grid icon) lets you jump between them from any screen. The launcher only shows the products each user has access to: if a farmer hasn’t subscribed to AgriFactu, it doesn’t appear.")}</p>
+{pantalla("farmeneur/navegacion-menus.jpg", t("Menús de la barra superior: organización a la izquierda, cuenta e idioma a la derecha", "Top bar menus: organisation on the left, account and language on the right"), ratio="2880 / 1000", cap=t("Arriba, la organización y la cuenta: lo común a toda la plataforma", "At the top, organisation and account: what the whole platform shares"))}
+{pantalla("farmeneur/navegacion-lanzador.jpg", t("Detalle de un pedido en el área CrowdFarming, con su menú lateral y el lanzador de productos abierto", "Order detail in the CrowdFarming area, with its side menu and the product launcher open"), ratio="2880 / 1700", cap=t("Dentro del área CrowdFarming: su propio menú y el lanzador para saltar a otro producto", "Inside the CrowdFarming area: its own menu and the launcher to jump to another product"))}
+<h3>{t("Un dashboard que crece con cada agricultor", "A dashboard that grows with each farmer")}</h3>
+<p>{t("Empezó como un resumen de fincas, hectáreas y parcelas. En la siguiente iteración pasó a ser el centro de mando: las herramientas activas, las fincas y las novedades de los partners en una sola pantalla.", "It started as a summary of farms, hectares and parcels. In the next iteration it became the control centre: active tools, farms and partner highlights on a single screen.")}</p>
+{pantalla("farmeneur/dashboard.jpg", t("Dashboard de Farmeneur", "Farmeneur dashboard"), ratio="2880 / 1892", cap=t("Herramientas activas, fincas y novedades de los partners", "Active tools, farms and partner highlights"))}
+<h3>{t("La finca, en el centro", "The farm at the centre")}</h3>
+<p>{t("Cada finca tiene su propio espacio: las parcelas dibujadas sobre el mapa, el tiempo y los avisos de la zona, y un resumen de superficie y variedades. Son los datos que luego aprovechan los productos, sin que el agricultor tenga que volver a escribirlos.", "Each farm has its own space: parcels drawn on the map, local weather and alerts, and a summary of area and varieties. That’s the data the products then reuse, without the farmer having to type it in again.")}</p>
+{pantalla("farmeneur/finca-resumen.jpg", t("Resumen de una finca en Farmeneur: tiempo, avisos, mapa con las parcelas y superficie", "Farm summary in Farmeneur: weather, alerts, map with parcels and area"), ratio="2880 / 1780", cap=t("El resumen de la finca: tiempo, avisos y parcelas sobre el mapa", "The farm summary: weather, alerts and parcels on the map"))}
+<p>{t("Las parcelas se añaden de dos formas: importándolas del SIGPAC, con su referencia catastral oficial, o dibujándolas a mano sobre el mapa para zonas a medida.", "Parcels can be added in two ways: imported from SIGPAC, with their official cadastral reference, or drawn by hand on the map for custom areas.")}</p>
+{duo(pantalla("farmeneur/parcelas-vacio.jpg", t("Parcelas sin datos todavía, con las opciones de importar del SIGPAC o dibujar a mano", "Parcels with no data yet, with the options to import from SIGPAC or draw by hand"), ratio="2880 / 1780", cap=t("Sin parcelas: del SIGPAC o a mano", "No parcels yet: from SIGPAC or by hand")), pantalla("farmeneur/parcelas-creadas.jpg", t("Parcelas creadas en el mapa, con su superficie y variedades", "Parcels created on the map, with their area and varieties"), ratio="2880 / 1780", cap=t("Parcelas creadas, con superficie y variedades", "Parcels created, with area and varieties")))}
+<h3>{t("Un catálogo para productos propios y de partners", "One catalogue for our own and partner products")}</h3>
+<p>{t("Diseñé la tarjeta de producto como una pieza reutilizable, con etiquetas, países y descripción. Así cualquier producto nuevo entra sin rediseñar nada, y CrowdFarming pasa a ser <strong>un servicio más</strong> dentro de Farmeneur.", "I designed the product card as a reusable piece, with labels, countries and a description. That way any new product fits in without redesigning anything, and CrowdFarming becomes <strong>one more service</strong> inside Farmeneur.")}</p>
+{duo(pantalla("farmeneur/servicios-discover.jpg", t("Catálogo de Servicios y herramientas", "Services & Tools catalogue"), ratio="1440 / 940", cap=t("La tarjeta de producto, plantilla de todo el catálogo", "The product card, template for the whole catalogue")), pantalla("farmeneur/servicios-oferta.jpg", t("Catálogo con un seguro de una aseguradora partner destacado como oferta especial y un producto nuevo de logística", "Catalogue with an insurance product from a partner insurer featured as a special offer and a new logistics product"), ratio="2880 / 1880", cap=t("Con productos reales: una oferta destacada y un partner nuevo", "With real products: a featured offer and a new partner")))}
+<h3>{t("La página de producto, como modelo de contenido", "The product page, as a content model")}</h3>
+<p>{t("La definí como un <strong>modelo de contenido</strong> y la pulimos con el equipo: cada bloque es un campo con reglas (un título de 60 caracteres como máximo, hasta 8 beneficios…). Así un partner publica su producto rellenando campos, sin volver a pasar por diseño.", "I defined it as a <strong>content model</strong> and refined it with the team: each block is a field with rules (a title of 60 characters at most, up to 8 benefits…). That way a partner publishes their product by filling in fields, without going back to design.")}</p>
+{media("farmeneur/producto-definicion.jpg", t("Definición de la página de producto", "Product page definition"), ratio="2576 / 1603", cap=t("Cada bloque de la página, documentado como campo", "Every block on the page, documented as a field"))}
+{pantalla("farmeneur/producto-seguro.webp", t("Página de producto del seguro agrario de una aseguradora partner, con la marca difuminada", "Product page for a partner insurer’s agricultural insurance, with the brand blurred"), ratio="2880 / 1390", cap=t("La misma plantilla, rellena con el seguro de una aseguradora partner", "The same template, filled in with a partner insurer’s policy"))}
+<p>{t("La prueba de fuego fue el seguro de responsabilidad civil agraria de una aseguradora partner, que llegó a producción.", "The real test was an agricultural liability insurance from a partner insurer, which went live.")}</p>
+{co(t("🧩 Si la finca ya tiene datos en Farmeneur, <strong>la solicitud del seguro se rellena sola</strong>. Para eso sirve centralizar.", "🧩 If the farm already has data in Farmeneur, <strong>the insurance request fills itself in</strong>. That’s what centralising is for."))}
+{navegador("seguro-solicitud.jpg", "farmeneur.com", t("Formulario de solicitud de cotización del seguro, con la finca seleccionada y sus hectáreas ya rellenas; la marca y las coberturas, difuminadas", "Insurance quote request form, with the farm selected and its hectares already filled in; brand and coverage amounts blurred"), 2880, 4300, t("La solicitud de cotización, con los datos de la finca ya dentro", "The quote request, with the farm’s data already in"))}
+<p>{t("Todo se apoya en un sistema de diseño en el que colaboré, con una capa de foundations propia de Farmeneur.", "It all rests on a design system I collaborated on, with Farmeneur’s own foundations layer.")}</p>""", ""),
+     (t("Productos propios", "In-house products"), f"""<p>{t("<strong>El área CrowdFarming.</strong> La antigua FarmerZone vive ahora dentro de Farmeneur, con su propio menú y un acceso de vuelta a la plataforma. Y la puerta de entrada cambió: el enlace «Vende en CrowdFarming» lleva a una landing que diseñé, y para vender primero hay que registrarse y dibujar la finca. Cada productor nuevo llega con sus datos ya dentro.", "<strong>The CrowdFarming area.</strong> The former FarmerZone now lives inside Farmeneur, with its own menu and a way back to the platform. And the way in changed: the “Sell on CrowdFarming” link leads to a landing page I designed, and to sell you first sign up and draw your farm. Every new producer arrives with their data already in.")}</p>
+{pantalla("farmeneur/cf-pedidos.jpg", t("Pedidos en el área CrowdFarming de Farmeneur", "Orders in Farmeneur’s CrowdFarming area"), ratio="2880 / 1880", cap=t("El área CrowdFarming: su propio menú y cada pedido enlazado a su pago", "The CrowdFarming area: its own menu, with every order linked to its payout"))}
+<p>{t("<strong>AgriFactu.</strong> Un producto de pago, con suscripción anual, que sustituye a una herramienta externa y anticuada, con su propio programa y sus credenciales. Su trabajo principal es convertir en facturas los pagos de CrowdFarming: el agricultor elige un pago y se generan de una vez todas las facturas a sus clientes, con la numeración asignada sola. La primera fase cubre todo lo que hacía la anterior, pero dentro de Farmeneur, con estados claros y, en la versión Premium, reporte a Hacienda con Veri*Factu.", "<strong>AgriFactu.</strong> A paid product, on an annual subscription, that replaces an outdated external tool with its own program and credentials. Its main job is turning CrowdFarming payouts into invoices: the farmer picks a payout and all the invoices to their customers are generated at once, numbered automatically. The first phase covers everything the old one did, but inside Farmeneur, with clear statuses and, in the Premium version, reporting to the tax agency through Veri*Factu.")}</p>
+{media("farmeneur/agrifactu-importar.webp", t("Importar facturas en AgriFactu a partir de un pago de CrowdFarming", "Importing invoices in AgriFactu from a CrowdFarming payout"), ratio="2808 / 1818", cap=t("De un pago de CrowdFarming a 112 facturas, en dos pasos", "From one CrowdFarming payout to 112 invoices, in two steps"))}
+{pantalla("farmeneur/agrifactu-facturas.jpg", t("Listado de facturas de AgriFactu con acciones en bloque", "AgriFactu invoice list with bulk actions"), ratio="2880 / 1880", cap=t("El listado de facturas, con filtros y acciones en bloque", "The invoice list, with filters and bulk actions"))}
+{pantalla("farmeneur/agrifactu-prefijos.webp", t("Prefijos de AgriFactu: series de numeración de facturas", "AgriFactu prefixes: invoice numbering series"), ratio="2576 / 930", cap=t("Los prefijos: series de numeración, algunas con un contador por país", "Prefixes: numbering series, some with a counter per country"))}
+<p>{t("<strong>RegenAI.</strong> Un asistente experto en agricultura regenerativa, gratuito para todos los usuarios de Farmeneur. Lo planteamos sencillo: unas sugerencias para arrancar y un chat donde preguntar por la salud del suelo, los cultivos de cobertura o el pastoreo.", "<strong>RegenAI.</strong> An expert assistant in regenerative agriculture, free for every Farmeneur user. We kept it simple: a few suggestions to get started and a chat to ask about soil health, cover crops or grazing.")}</p>
+{duo(pantalla("farmeneur/regenaria-inicio.jpg", t("RegenAI: pantalla de inicio con sugerencias de preguntas", "RegenAI: start screen with suggested questions"), ratio="2880 / 1880", cap=t("Sugerencias para empezar", "Suggestions to get started")), pantalla("farmeneur/regenaria-chat.jpg", t("RegenAI: conversación con el asistente", "RegenAI: conversation with the assistant"), ratio="2880 / 1880", cap=t("La conversación con el asistente", "Chatting with the assistant")))}""", ""),
+     (t("Resultado", "Outcome"), f"""{co(t("🚀 Farmeneur está en producción y ya lo usan <strong>más de 350 agricultores</strong>.", "🚀 Farmeneur is live and already used by <strong>more than 350 farmers</strong>."))}
+{co(t("🧩 La plataforma quedó preparada para crecer: cada producto nuevo, propio o de un partner, entra por el mismo catálogo y la misma plantilla de página, sin rediseñar nada.", "🧩 The platform was built to grow: every new product, ours or a partner’s, comes in through the same catalogue and page template, without redesigning anything."), "callout--gris")}
+{co(t("🌱 Ya conviven en ella productos propios, como el área CrowdFarming, AgriFactu o RegenAI, y de partners, como el seguro agrario, que llegó a producción.", "🌱 It already hosts our own products, like the CrowdFarming area, AgriFactu or RegenAI, and partner ones, like the agricultural insurance, which went live."), "callout--gris")}
+{co(t("🧾 AgriFactu, de pago anual, está en producción y ya lo usan unos 15 agricultores, sobre todo los que venían de la herramienta antigua.", "🧾 AgriFactu, on an annual subscription, is live and already used by around 15 farmers, mostly those who came from the old tool."), "callout--gris")}""", ""),
+    ]
+    return caso("fe", t("Diseñar desde cero la marca y la plataforma de una cooperativa digital para agricultores europeos.", "Designing from scratch the brand and platform of a digital cooperative for European farmers."),
+        metas("CrowdFarming · Farmeneur (2025)", (t("Agrotech, SaaS, Marketplace", "Agrotech, SaaS, Marketplace"), "B2B Design, Branding, Design System", t("Product owner y equipo de desarrollo", "Product owner and development team"))), S, "fz")
 
 def build(lang):
     global L, PRE
@@ -589,7 +677,7 @@ def build(lang):
     PRE = "" if lang == "es" else "../"
     folder = OUT if lang == "es" else os.path.join(OUT, "en")
     os.makedirs(folder, exist_ok=True)
-    pages = {"index": index(), "about": sobre(), "personal": personal(), "fz": fz(), "hub": hub(), "alerts": alertas()}
+    pages = {"index": index(), "about": sobre(), "personal": personal(), "fz": fz(), "hub": hub(), "alerts": alertas(), "fe": farmeneur()}
     for key, c in pages.items():
         open(os.path.join(folder, f(key)), "w", encoding="utf-8").write(c)
     return [f(k) for k in pages]
@@ -602,6 +690,7 @@ import datetime
 hoy = datetime.date.today().isoformat()
 urls = ""
 for k in FILES:
+    if k in BORRADORES: continue
     esu, enu = abs_url(k, "es"), abs_url(k, "en")
     for u in (esu, enu):
         urls += (f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{hoy}</lastmod>\n"
