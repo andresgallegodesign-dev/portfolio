@@ -1413,3 +1413,7 @@ main:has(.contacto) + .pie { background: var(--fondito); border-top: 0; padding-
   .detalle .journey__cabeza .journey__dibujo { order: -1; height: clamp(150px, 14vw, 190px); margin: 0 0 16px; }
 }
 @media (max-width: 760px) { .detalle .journey__cabeza .journey__dibujo { display: none; } }
+/* Tarjetas de la portada (8 dic 2026): el título es ahora un titular del proyecto, más largo,
+   así que baja un punto de tamaño para que respire en 3-4 líneas. El nombre del proyecto va en la línea de arriba. */
+.card h2 { font-size: clamp(26px, 2.5vw, 36px); line-height: 1.15; }
+.card__meta { opacity: .75; }

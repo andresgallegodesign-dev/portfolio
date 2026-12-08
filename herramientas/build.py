@@ -17,11 +17,31 @@ FILES = {
     "index":    {"es": "index.html",              "en": "index.html"},
     "about":    {"es": "sobre-mi.html",           "en": "about.html"},
     "personal": {"es": "personal.html",           "en": "personal.html"},
-    "fz":       {"es": "farmerzone-pagos.html",   "en": "farmerzone-payouts.html"},
-    "hub":      {"es": "hub-imagenes.html",       "en": "central-image-hub.html"},
+    "cms":      {"es": "herramientas-gestion.html", "en": "management-tools.html"},
     "alerts":   {"es": "alertas-favoritos.html",  "en": "alerts-favourites.html"},
     "fe":       {"es": "farmeneur.html",          "en": "farmeneur.html"},
 }
+# Direcciones antiguas que ahora redirigen (8 dic 2026: Pagos y Hub se fusionan en el caso «cms»)
+REDIRECCIONES = {
+    "es": {"farmerzone-pagos.html": "herramientas-gestion#pagos", "hub-imagenes.html": "herramientas-gestion#imagenes"},
+    "en": {"farmerzone-payouts.html": "management-tools#pagos", "central-image-hub.html": "management-tools#imagenes"},
+}
+def redireccion(lang, destino):
+    canon = SITE + ("/" if lang == "es" else "/en/") + destino.split("#")[0]
+    titulo = "Pagos e imágenes · Andrés Gallego" if lang == "es" else "Payouts and images · Andrés Gallego"
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>{titulo}</title>
+<link rel="canonical" href="{canon}">
+<meta http-equiv="refresh" content="0; url={destino}">
+<script>location.replace("{destino}")</script>
+</head>
+<body><p><a href="{destino}">{titulo}</a></p></body>
+</html>
+"""
 # Páginas en borrador: se generan (con noindex), pero no salen en la portada ni en el sitemap
 BORRADORES = set()
 NOINDEX = '\n<meta name="robots" content="noindex">'
@@ -179,22 +199,21 @@ def contacto():
 
 def proyectos():
     return [
-        dict(key="fe", titulo="Farmeneur", empresa="CrowdFarming", ano="2025",
+        dict(key="fe", titulo="Farmeneur", empresa="CrowdFarming", ano="2025", nombre="Farmeneur",
+             titular=t("De cero a más de 350 agricultores: la plataforma que reúne su finca y sus servicios", "From zero to 350+ farmers: one platform for their farm and services"),
              tags=[t("Producto de 0 a 1", "0 to 1 product"), "Branding", "Design system", "User research"], img="farmeneur-portada.webp", tarjeta="tarjeta-farmeneur.webp",
              portada=t("Portada de Farmeneur", "Cover of Farmeneur"),
-             resumen=t("Una plataforma para que los agricultores gestionen su finca y sus servicios en un solo lugar. Como único diseñador, me encargué de todo desde cero: la marca, el producto y las landings.", "A platform for farmers to manage their farm and services in one place. As the sole designer, I took care of everything from scratch: the brand, the product and the landing pages.")),
-        dict(key="fz", titulo=t("Pagos de FarmerZone", "FarmerZone Payouts"), empresa="CrowdFarming", ano="2024",
-             tags=["User research", t("Arquitectura de la información", "Information architecture"), "B2B"], img="farmerzone-portada.webp", tarjeta="tarjeta-farmerzone.webp",
-             portada=t("Portada de Pagos de FarmerZone", "Cover of FarmerZone Payouts"),
-             resumen=t("Cada mes, los agricultores recibían un Excel tan complejo que necesitaba un tutorial en YouTube. Lo convertimos en una sección de pagos clara, con trazabilidad de cada pedido hasta su pago.", "Every month, farmers received a spreadsheet so complex it needed a YouTube tutorial. We turned it into a clear payouts section that traces every order to its payment.")),
-        dict(key="hub", titulo=t("Un hub central para las imágenes de los proyectos", "A central hub for project images"), empresa="CrowdFarming", ano="2025",
-             tags=["User research", "Interaction design", "CMS"], img="hub-imagenes-portada.webp", tarjeta="tarjeta-hub-imagenes.webp",
-             portada=t("Portada del hub de imágenes", "Cover of the project image hub"),
-             resumen=t("Publicar un proyecto obligaba a elegir y ordenar sus imágenes a mano, fuera del back office. Diseñé un único lugar para gestionarlas, con su texto alternativo en 7 idiomas.", "Publishing a project meant choosing and ordering its images by hand, outside the back office. I designed a single place to manage them, with alt text in 7 languages.")),
-        dict(key="alerts", titulo=t("Alertas, favoritos y búsquedas guardadas", "Alerts, favourites and saved searches"), empresa="Astara Store", ano="2023",
+             resumen=t("Farmeneur es una cooperativa digital para agricultores europeos. Como único diseñador, me encargué de la marca, la estructura de la plataforma y el producto, trabajando con desarrollo hasta su lanzamiento.", "Farmeneur is a digital cooperative for European farmers. As the sole designer, I owned the brand, the platform structure and the product, working with engineering through to launch.")),
+        dict(key="cms", titulo=t("Pagos e imágenes: dos herramientas de gestión en CrowdFarming", "Payouts and images: two management tools at CrowdFarming"), empresa="CrowdFarming", ano="2024–2025",
+             titular=t("Herramientas de gestión que convierten el trabajo manual en autonomía", "Management tools that turn manual work into autonomy"),
+             tags=["User research", t("Arquitectura de la información", "Information architecture"), "Interaction design", "B2B"], img="cms-portada.webp", tarjeta="tarjeta-cms.webp",
+             portada=t("Portada de Pagos e imágenes", "Cover of Payouts and images"),
+             resumen=t("Los agricultores recibían sus pagos en un Excel que necesitaba un tutorial, y el equipo ordenaba a mano las imágenes de cada proyecto. Investigué los dos procesos y los llevé dentro de la plataforma: más de 350 agricultores consultan ya sus pagos con cada pedido trazado, y diseñé un hub para gestionar las imágenes en un solo lugar, con su texto alternativo en 7 idiomas.", "Farmers received their payouts in a spreadsheet that needed a tutorial, and the team ordered each project’s images by hand. I researched both processes and brought them into the platform: 350+ farmers now check their payouts with every order traced, and I designed a hub to manage images in one place, with alt text in 7 languages.")),
+        dict(key="alerts", titulo=t("Alertas, favoritos y búsquedas guardadas", "Alerts, favourites and saved searches"), empresa="Astara Store", ano="2023", nombre=t("Alertas y favoritos", "Alerts & favourites"),
+             titular=t("Cómo aumentar la recurrencia en un marketplace de coches", "How to drive repeat visits in a car marketplace"),
              tags=[t("Flujos de usuario", "User flows"), t("Prototipado", "Prototyping"), "B2C"], img="alertas-portada.webp", tarjeta="tarjeta-alertas.webp",
              portada=t("Portada de Alertas, favoritos y búsquedas guardadas", "Cover of Alerts, favourites and saved searches"),
-             resumen=t("Comprar un coche es una decisión larga y meditada. Diseñé favoritos, búsquedas guardadas y alertas para que encontrar el coche ideal no fuera empezar de cero cada vez.", "Buying a car is a long, considered decision. I designed favourites, saved searches and alerts so that finding the right car didn’t mean starting from scratch every time.")),
+             resumen=t("Comprar un coche es una decisión de semanas, pero cada visita empezaba de cero. Diseñé favoritos, búsquedas guardadas y alertas, de los flujos de usuario al prototipo, para que los usuarios volvieran y retomaran su búsqueda donde la dejaron.", "Buying a car takes weeks, yet every visit started from scratch. I designed favourites, saved searches and alerts, from user flows to prototype, to bring users back and let them pick up their search where they left off.")),
     ]
 
 from PIL import Image as _I
@@ -211,11 +230,10 @@ def index():
         cards += f"""    <article class="card reveal">
       <div class="card__texto">
         <div>
-          <p class="card__meta">{p['empresa']} · {p['ano']}</p>
-          <h2><a class="card__link" href="{u(p['key'])}">{p['titulo']}</a></h2>
+          <p class="card__meta">{p['nombre'] + ' · ' if p.get('nombre') else ''}{p['empresa']} · {p['ano']}</p>
+          <h2><a class="card__link" href="{u(p['key'])}">{p.get('titular', p['titulo'])}</a></h2>
           <p class="card__resumen">{p['resumen']}</p>
         </div>
-        <ul class="card__tags" style="list-style:none;padding:0;margin:0">{tags}</ul>
         <span class="btn" aria-hidden="true">{t("Ver proyecto", "View project")}</span>
       </div>
       <div class="card__media">{media(p['tarjeta'], p['portada'], '4 / 3')}</div>
@@ -427,7 +445,10 @@ def caso(key, sub, meta, secciones, siguiente):
     p = P[key]
     m = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in meta)
     body = ""
-    for titulo, cont, tono in secciones:
+    for sec in secciones:
+        # Cada sección: (título, contenido, tono[, id para enlazar a ella])
+        titulo, cont = sec[0], sec[1]
+        sid = f' id="{sec[3]}"' if len(sec) > 3 and sec[3] else ""
         # Solo dos bloques cortos llevan color de fondo: el del reto (beige) y el del resultado final (verde); el resto va sobre blanco.
         # Se decide por palabras del título, así cualquier caso nuevo lo hereda («Contexto y reto», «Impacto y aprendizajes»…).
         tl = titulo.lower()
@@ -435,7 +456,7 @@ def caso(key, sub, meta, secciones, siguiente):
                 else "fondito" if any(k in tl for k in ("resultado", "impacto", "outcome", "impact"))
                 else "")
         cls = "cs-section" + (f" cs-section--{tono}" if tono else "")
-        body += f'<section class="{cls}"><div class="cs-wrap"><h2>{titulo}</h2>\n{cont}\n</div></section>\n'
+        body += f'<section class="{cls}"{sid}><div class="cs-wrap"><h2>{titulo}</h2>\n{cont}\n</div></section>\n'
     nx = P[siguiente]
     return head(key, p["titulo"] + " · Andrés Gallego", sub) + nav("h", key) + f"""<main id="main" class="page">
 <header class="cs-hero"><a class="volver" href="{u('index')}" aria-label="{t('Volver a proyectos', 'Back to work')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><h1>{p['titulo']}</h1><p class="sub">{sub}</p></header>
@@ -457,6 +478,14 @@ def metas(empresa, rol_sector_foco_con):
     return [(t("Empresa", "Company"), empresa), (t("Rol", "Role"), "Product Designer"), (t("Sector", "Sector"), sector),
             (t("Foco", "Focus"), foco), (t("Con quién", "Worked with"), con)]
 
+from caso_cms import secciones_cms
+def cms():
+    """Caso combinado (8 dic 2026): Pagos de la FarmerZone + hub de imágenes de FRP. Los textos viven en caso_cms.py."""
+    return caso("cms", t("Dejar de gestionar a mano los pagos de los agricultores, en la FarmerZone, y las imágenes de cada proyecto, en el back office interno.", "No more handling by hand: farmers’ payouts, in the FarmerZone, and each project’s images, in the internal back office."),
+        metas("CrowdFarming (2024–2025)", (t("Agrotech, E-commerce", "Agrotech, E-commerce"), "CMS, B2B Design, Partner Portal", t("Producto, Desarrollo, Finanzas y Back Office", "Product, Development, Finance and Back Office"))), secciones_cms(t, media, duo, co, ul), "alerts")
+
+# Casos antiguos de Pagos (fz) y Hub (hub): desde el 8 dic 2026 ya no se generan (su contenido está en cms()).
+# Se conservan solo como referencia; sus direcciones redirigen al caso combinado (ver REDIRECCIONES).
 def fz():
     S = [
      (t("Contexto", "Context"), f"""<p>{t("La <strong>FarmerZone</strong> es el <strong>portal privado de todos los agricultores que venden a través de la plataforma de CrowdFarming</strong>. Es su dashboard central para gestionar las actividades clave de su negocio, como:", "The <strong>FarmerZone</strong> is the <strong>private portal for every farmer who sells through the CrowdFarming platform</strong>. It is their central dashboard to manage the key activities of their business, such as:")}</p>
@@ -662,7 +691,7 @@ def farmeneur():
 {co(t("🧾 AgriFactu, de pago anual, está en producción y ya lo usan unos 15 agricultores, sobre todo los que venían de la herramienta antigua.", "🧾 AgriFactu, on an annual subscription, is live and already used by around 15 farmers, mostly those who came from the old tool."), "callout--gris")}""", ""),
     ]
     return caso("fe", t("Diseñar desde cero la marca y la plataforma de una cooperativa digital para agricultores europeos.", "Designing from scratch the brand and platform of a digital cooperative for European farmers."),
-        metas("CrowdFarming · Farmeneur (2025)", (t("Agrotech, SaaS, Marketplace", "Agrotech, SaaS, Marketplace"), "B2B Design, Branding, Design System", t("Product owner y equipo de desarrollo", "Product owner and development team"))), S, "fz")
+        metas("CrowdFarming · Farmeneur (2025)", (t("Agrotech, SaaS, Marketplace", "Agrotech, SaaS, Marketplace"), "B2B Design, Branding, Design System", t("Product owner y equipo de desarrollo", "Product owner and development team"))), S, "cms")
 
 def build(lang):
     global L, PRE
@@ -670,9 +699,11 @@ def build(lang):
     PRE = "" if lang == "es" else "../"
     folder = OUT if lang == "es" else os.path.join(OUT, "en")
     os.makedirs(folder, exist_ok=True)
-    pages = {"index": index(), "about": sobre(), "personal": personal(), "fz": fz(), "hub": hub(), "alerts": alertas(), "fe": farmeneur()}
+    pages = {"index": index(), "about": sobre(), "personal": personal(), "cms": cms(), "alerts": alertas(), "fe": farmeneur()}
     for key, c in pages.items():
         open(os.path.join(folder, f(key)), "w", encoding="utf-8").write(c)
+    for viejo, destino in REDIRECCIONES[lang].items():
+        open(os.path.join(folder, viejo), "w", encoding="utf-8").write(redireccion(lang, destino))
     return [f(k) for k in pages]
 
 print("ok es", build("es"))

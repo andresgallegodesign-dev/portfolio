@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagos e imágenes: dos herramientas de gestión en CrowdFarming · Andrés Gallego</title>
+<meta name="description" content="Dejar de gestionar a mano los pagos de los agricultores, en la FarmerZone, y las imágenes de cada proyecto, en el back office interno.">
+<meta name="author" content="Andrés Gallego">
+<meta name="theme-color" content="#212427">
+<script>(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}document.documentElement.setAttribute("data-tema",t==="oscuro"?"oscuro":"claro")})();</script>
+<link rel="canonical" href="https://andresgallego.com/herramientas-gestion">
+<link rel="alternate" hreflang="es" href="https://andresgallego.com/herramientas-gestion">
+<link rel="alternate" hreflang="en" href="https://andresgallego.com/en/management-tools">
+<link rel="alternate" hreflang="x-default" href="https://andresgallego.com/herramientas-gestion">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Andrés Gallego">
+<meta property="og:title" content="Pagos e imágenes: dos herramientas de gestión en CrowdFarming · Andrés Gallego">
+<meta property="og:description" content="Dejar de gestionar a mano los pagos de los agricultores, en la FarmerZone, y las imágenes de cada proyecto, en el back office interno.">
+<meta property="og:url" content="https://andresgallego.com/herramientas-gestion">
+<meta property="og:image" content="https://andresgallego.com/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Andrés Gallego, product designer en Madrid">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pagos e imágenes: dos herramientas de gestión en CrowdFarming · Andrés Gallego">
+<meta name="twitter:description" content="Dejar de gestionar a mano los pagos de los agricultores, en la FarmerZone, y las imágenes de cada proyecto, en el back office interno.">
+<meta name="twitter:image" content="https://andresgallego.com/assets/img/og-image.jpg">
+
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.cargando{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:4px;background:#fff;opacity:0;pointer-events:none;animation:cargando-entra .3s ease 1.2s forwards;transition:opacity .4s ease}
+.cargando.fuera{animation:none;opacity:0!important;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+@keyframes cargando-entra{to{opacity:1;pointer-events:auto}}
+.cargando__cab{width:150px;height:auto;min-height:213px;display:block}
+.cargando__puntos{display:flex;gap:9px;height:14px;align-items:center}
+.cargando__puntos i{width:9px;height:9px;border-radius:50%;background:#212427;animation:cargando-punto 1.2s ease-in-out infinite}
+.cargando__puntos i:nth-child(2){animation-delay:.2s}.cargando__puntos i:nth-child(3){animation-delay:.4s}
+@keyframes cargando-punto{0%,70%,100%{opacity:.18;transform:scale(.8)}35%{opacity:1;transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.cargando__puntos i{animation:none;opacity:.6}}
+</style>
+<noscript><style>.cargando{display:none}</style></noscript>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<div class="cargando" id="cargando" role="status" aria-live="polite"><img class="cargando__cab" data-src="assets/img/cabezon-mini.webp" alt=""><div class="cargando__puntos" aria-hidden="true"><i></i><i></i><i></i></div><span class="solo-lectores">Cargando…</span></div>
+<script>(function(){var c=document.getElementById("cargando");if(!c)return;setTimeout(function(){var i=c.querySelector("img");if(i&&c.parentNode&&!c.classList.contains("fuera"))i.src=i.getAttribute("data-src")},600);var f=function(){c.classList.add("fuera");setTimeout(function(){c.remove()},600)};if(document.readyState==="complete")f();else{window.addEventListener("load",f);setTimeout(f,12000)}})();</script>
+<a class="skip" href="#main">Saltar al contenido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="trazo" x="-12%" y="-50%" width="124%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.06" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter><filter id="trazo-fino" x="-12%" y="-50%" width="124%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.08" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter><filter id="trazo-card" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter></svg>
+<nav class="site-nav" aria-label="Principal">
+  <a class="nav-name" href="./">Andrés Gallego</a>
+  <a class="nav-lang" href="en/management-tools" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+  <button class="tema-switch nav-tema" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro"><svg class="tema-switch__pista tema-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="tema-switch__pista tema-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="tema-switch__bola"><svg class="tema-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="tema-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span></button>
+  <div class="m-cabecera">
+    <a class="m-id" href="./"><span class="m-foto"><img src="assets/img/andres.jpg" alt=""></span><span class="m-nombre">Andrés Gallego</span></a>
+    <div class="m-acciones">
+      <button class="tema-switch m-tema" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro"><svg class="tema-switch__pista tema-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="tema-switch__pista tema-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="tema-switch__bola"><svg class="tema-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="tema-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span></button>
+      <a class="m-btn" href="mailto:andresgallego.design@gmail.com" aria-label="Enviar un email a Andrés"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg></a>
+      <a class="m-btn m-lang" href="en/management-tools" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+    </div>
+  </div>
+  <div class="nav-pill">
+    <a class="nav-tl" href="./#trabajos" aria-current="page">Proyectos</a>
+    <a class="nav-tr" href="sobre-mi">Sobre mí</a>
+    <a class="nav-bl" href="personal">Personal</a>
+    <a class="nav-br" href="./#contacto">Contacto</a>
+  </div>
+</nav>
+<button type="button" class="copiar-mail nav-mail" data-mail="andresgallego.design@gmail.com" data-ok="¡Email copiado!" aria-label="Copiar email"><span class="contacto__mail">andresgallego.design@gmail.com</span><svg class="i-copiar" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+<main id="main" class="page">
+<header class="cs-hero"><a class="volver" href="./" aria-label="Volver a proyectos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><h1>Pagos e imágenes: dos herramientas de gestión en CrowdFarming</h1><p class="sub">Dejar de gestionar a mano los pagos de los agricultores, en la FarmerZone, y las imágenes de cada proyecto, en el back office interno.</p></header>
+<div class="cs-portada"><figure class="media "><div class="media__box" style="--ratio:16 / 9"><img src="assets/img/cms-portada.webp" alt="Portada de Pagos e imágenes" loading="lazy"></div></figure></div>
+<dl class="cs-meta"><div><dt>Empresa</dt><dd>CrowdFarming (2024–2025)</dd></div><div><dt>Rol</dt><dd>Product Designer</dd></div><div><dt>Sector</dt><dd>Agrotech, E-commerce</dd></div><div><dt>Foco</dt><dd>CMS, B2B Design, Partner Portal</dd></div><div><dt>Con quién</dt><dd>Producto, Desarrollo, Finanzas y Back Office</dd></div></dl>
+<section class="cs-section"><div class="cs-wrap"><h2>Contexto</h2>
+<p>CrowdFarming es una plataforma que conecta a los consumidores directamente con los agricultores: se puede «adoptar» un árbol, pedir cajas sueltas o crear una suscripción. Como Product Designer trabajé en dos herramientas distintas, cada una con sus propios usuarios:</p>
+<ul><li>La <strong>FarmerZone</strong>, el área privada de los agricultores: allí gestionan sus ventas, pedidos, envíos y pagos.</li><li><strong>FRP</strong>, el nuevo back office: una herramienta interna que solo usa el equipo de CrowdFarming. Un proyecto en marcha, con mucha migración y código legacy.</li></ul>
+<div class="duo"><figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/farmerzone-pedidos.webp" alt="Sección de pedidos de la FarmerZone" loading="lazy"></div><figcaption>FarmerZone: la usan los agricultores</figcaption></figure><figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-backoffice-nuevo.webp" alt="Listado de agricultores en el nuevo back office" loading="lazy"></div><figcaption>FRP: la usa el equipo de CrowdFarming</figcaption></figure></div>
+</div></section>
+<section class="cs-section cs-section--veis"><div class="cs-wrap"><h2>El reto</h2>
+<p>Usuarios distintos, el mismo problema: <strong>información clave que se gestionaba a mano, fuera de la herramienta</strong>.</p>
+<div class="callout "><span class="callout__ico" aria-hidden="true">💶</span><a href='#pagos'><strong>Pagos</strong></a>, en la FarmerZone: cada mes, Finanzas enviaba a los agricultores un Excel gigante con el desglose de su pago.</div>
+<div class="callout "><span class="callout__ico" aria-hidden="true">🖼️</span><a href='#imagenes'><strong>Imágenes</strong></a>, en FRP: el equipo elegía y ordenaba a mano las fotos de cada proyecto, fuera del back office.</div>
+<div class="callout "><span class="callout__ico" aria-hidden="true">🎯</span>Llevar cada proceso a su herramienta, con <strong>una única fuente de verdad</strong>.</div>
+</div></section>
+<section class="cs-section" id="pagos"><div class="cs-wrap"><h2>Pagos: del Excel a la FarmerZone</h2>
+<p>El Excel mensual era tan complejo que hizo falta un tutorial en YouTube para explicárselo a los agricultores.</p>
+<div class="duo"><figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/farmerzone-excel.webp" alt="Excel de pagos" loading="lazy"></div><figcaption>El Excel que recibían</figcaption></figure><figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/farmerzone-youtube.webp" alt="Tutorial de YouTube sobre los pagos" loading="lazy"></div><figcaption>Y el tutorial para entenderlo</figcaption></figure></div>
+<h3>Entender el Excel antes de sustituirlo</h3>
+<p>Lo estudié <strong>columna por columna</strong> (y creo que vi el tutorial unas 30 veces ▶️) para encontrar una forma más sencilla de agrupar la información y descubrir qué problemas había además de los evidentes.</p>
+<figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/farmerzone-figjam.webp" alt="Tablero de FigJam con el análisis de los pagos" loading="lazy"></div><figcaption>Entender los pagos y sacar conclusiones</figcaption></figure>
+<div class="callout callout--gris"><span class="callout__ico" aria-hidden="true">📑</span>Los agricultores necesitaban saber <strong>qué pedidos entran en cada pago</strong> y en qué estado de pago está cada uno.</div>
+<h3>Una sección de pagos clara</h3>
+<p>Arriba, un resumen con los datos de ingresos más importantes. Debajo, una tabla con todos los pagos, con buscador y filtros por temporada o fechas.</p>
+<figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/farmerzone-pagos.webp" alt="Sección de pagos con resumen y tabla" loading="lazy"></div></figure>
+<h3>Del pago al último céntimo</h3>
+<p>El detalle de cada pago muestra <strong>cada producto incluido y lo enlaza con su pedido</strong>, con opción de descargar a Excel para su contabilidad. Y al pulsar en un producto se abre el desglose completo del precio.</p>
+<figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/farmerzone-detalle.webp" alt="Página de detalle del pago" loading="lazy"></div><figcaption>Detalle del pago</figcaption></figure>
+<figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/farmerzone-desglose.webp" alt="Panel con el desglose del precio" loading="lazy"></div><figcaption>Desglose del precio</figcaption></figure>
+<h3>Y de vuelta: del pedido al pago</h3>
+<p>El proyecto abrió la puerta a rediseñar la sección de «Pedidos»: pestañas por estado de pago, filtros visibles como chips y <strong>cada pedido pagado enlazado con su pago</strong>.</p>
+</div></section>
+<section class="cs-section" id="imagenes"><div class="cs-wrap"><h2>Imágenes: un hub en FRP</h2>
+<p>Esta parte es para el equipo interno. El equipo web cambia a menudo cómo se muestran las imágenes (varias fotos en una card, vídeos en la página de producto). Pero elegirlas y ordenarlas se hacía a mano, con <strong>datos inconsistentes y retrasos al publicar proyectos nuevos</strong>.</p>
+<p>En FRP, un «Proyecto» agrupa agricultores, fincas, productos y otras entidades. Muchas tienen sus propias imágenes, y cada imagen necesita <strong>texto alternativo en 7 idiomas</strong>.</p>
+<div class="duo"><figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-punto-partida-1.webp" alt="Entidades con sus propias imágenes" loading="lazy"></div><figcaption>Un proyecto reúne imágenes de varias entidades</figcaption></figure><figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-punto-partida-2.webp" alt="Página de Proyecto anterior en FRP" loading="lazy"></div><figcaption>Antes: sin verlas todas, editarlas ni ordenarlas</figcaption></figure></div>
+<h3>Qué necesitaba el equipo</h3>
+<p>Entrevisté a varios usuarios de back office y revisé cómo resuelven sus galerías Shopify, WordPress y Squarespace. Querían:</p>
+<ul><li>Ver todas las imágenes del proyecto en un solo lugar</li><li>Añadirlas, eliminarlas y reordenarlas</li><li>Distinguir las imágenes de la card de las de la página de producto</li></ul>
+<figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-ideacion.webp" alt="Primera propuesta: card de subida múltiple" loading="lazy"></div><figcaption>Primera propuesta: subir varias imágenes a la vez y reordenarlas</figcaption></figure>
+<div class="callout callout--gris"><span class="callout__ico" aria-hidden="true">⛔</span>Dos límites la cambiaron: <strong>no se podía recortar una imagen ya subida</strong> (generaría duplicados) y la web usa dos proporciones que el recortador no contemplaba.</div>
+<h3>Un solo lugar para cada proyecto</h3>
+<p>En el diseño, al crear un proyecto se reúnen automáticamente todas las imágenes relacionadas. La pestaña «Info» muestra la selección final y una pestaña «Files» guarda la biblioteca completa.</p>
+<figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-solucion-1.webp" alt="Imágenes del proyecto en la pestaña Info" loading="lazy"></div><figcaption>Pestaña «Info»: la selección del proyecto</figcaption></figure>
+<figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-files.webp" alt="Pestaña Files" loading="lazy"></div><figcaption>Pestaña «Files»: la biblioteca</figcaption></figure>
+<div class="callout "><span class="callout__ico" aria-hidden="true">🛡️</span>Las imágenes heredadas, marcadas con etiquetas, <strong>no se pueden eliminar aquí</strong>: se gestionan en su origen.</div>
+<h3>Elegir y ordenar</h3>
+<p>Un <strong>modal de dos paneles</strong>: a la derecha, la biblioteca; a la izquierda, la galería que se está montando, donde se arrastra para reordenar.</p>
+<figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-modal.webp" alt="Modal de dos paneles para editar imágenes" loading="lazy"></div></figure>
+<h3>Subida, texto alternativo y vídeo</h3>
+<p>Por los límites técnicos, las imágenes se suben de una en una, con recorte obligatorio. El mismo patrón sirve para incrustar vídeos de YouTube y Vimeo.</p>
+<div class="duo"><figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-subida.webp" alt="Flujo de subida y recorte" loading="lazy"></div><figcaption>Subida y recorte</figcaption></figure><figure class="media "><div class="media__box" style="--ratio:16 / 10"><img src="assets/img/hub-video.webp" alt="Añadir un vídeo con su texto alternativo" loading="lazy"></div><figcaption>Vídeo, también con texto alternativo</figcaption></figure></div>
+<div class="callout "><span class="callout__ico" aria-hidden="true">🌐</span>El texto alternativo deja de depender de cada finca o producto: <strong>el Proyecto pasa a ser su única fuente de verdad</strong>, con control sobre su accesibilidad y SEO.</div>
+</div></section>
+<section class="cs-section cs-section--fondito"><div class="cs-wrap"><h2>Resultado</h2>
+<h3>Pagos</h3>
+<div class="callout "><span class="callout__ico" aria-hidden="true">🚀</span><strong>En producción</strong> y disponible para los <strong>más de 350 agricultores</strong> de CrowdFarming, que consultan sus pagos cuando quieren, con trazabilidad entre cada pedido y su pago.</div>
+<div class="callout callout--gris"><span class="callout__ico" aria-hidden="true">💼</span><strong>Menos trabajo manual para Finanzas</strong>: los datos salen de la plataforma, sin un Excel que preparar y explicar cada mes.</div>
+<div class="callout callout--gris"><span class="callout__ico" aria-hidden="true">🧭</span>Lanzamos primero lo esencial y dejamos el informe descargable para la siguiente iteración, una decisión consciente para llegar antes.</div>
+<h3>Imágenes</h3>
+<div class="callout "><span class="callout__ico" aria-hidden="true">✅</span>Diseño <strong>validado con el equipo de Back Office</strong> y <strong>aprobado por Producto y Desarrollo</strong>.</div>
+<div class="callout callout--gris"><span class="callout__ico" aria-hidden="true">⏱️</span>Pensado para <strong>acortar el tiempo de publicación</strong>: las imágenes de cada proyecto en un solo sitio, ordenadas y con su texto alternativo.</div>
+</div></section>
+<a class="siguiente" href="alertas-favoritos"><small>Siguiente proyecto</small><span>Alertas, favoritos y búsquedas guardadas →</span></a>
+</main>
+<footer class="pie"><p>© 2026 Andrés Gallego · Product designer en Madrid</p></footer>
+</body>
+</html>
