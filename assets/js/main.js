@@ -87,6 +87,25 @@
   if (journey) {
     var paradas = Array.prototype.slice.call(journey.querySelectorAll(".parada"));
     var relleno = journey.querySelector(".journey__camino");
+    /* En móvil el recorrido se acorta: se ven las tres últimas etapas y un botón despliega las anteriores
+       (así la música queda más arriba). En escritorio se ve entero. */
+    var etapas = paradas.filter(function (el) { return !el.classList.contains("parada--siguiente"); });
+    var antiguas = etapas.slice(0, Math.max(0, etapas.length - 3));
+    if (antiguas.length) {
+      var enIngles = document.documentElement.lang === "en";
+      antiguas.forEach(function (el) { el.classList.add("parada--antigua"); });
+      var desde = antiguas[0].dataset.year, hasta = antiguas[antiguas.length - 1].dataset.year;
+      var mas = document.createElement("button");
+      mas.type = "button"; mas.className = "journey__mas";
+      mas.textContent = (enIngles ? "See earlier roles " : "Ver etapas anteriores ") + "(" + desde + "–" + hasta + ")";
+      var lista = journey.querySelector(".paradas");
+      lista.parentNode.insertBefore(mas, lista);
+      journey.classList.add("recortado");
+      mas.addEventListener("click", function () {
+        journey.classList.remove("recortado"); mas.remove();
+        antiguas[0].scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
     var year = journey.querySelector(".journey__year");
     var actual = null;
     function tick() {
@@ -94,8 +113,9 @@
       var r = relleno.getBoundingClientRect();
       var p = Math.min(1, Math.max(0, (ref - r.top) / r.height));
       relleno.style.setProperty("--progreso", p.toFixed(4));
-      var mejor = paradas[0];
-      paradas.forEach(function (el) {
+      var visibles = paradas.filter(function (el) { return el.offsetHeight > 0; });
+      var mejor = visibles[0] || paradas[0];
+      visibles.forEach(function (el) {
         var b = el.getBoundingClientRect();
         if (b.top < ref) { mejor = el; el.classList.add("vista"); }
       });
@@ -563,6 +583,7 @@
         if (!abre && actual === d) para();
         carga(d);
       });
+      arrastre(d, portada);
       play.addEventListener("click", function () {
         if (actual === d) { para(); return; }
         para();
@@ -570,6 +591,57 @@
         audio.src = d.__preview; actual = d; d.classList.add("sonando");
         var p = audio.play(); if (p && p.catch) p.catch(para);
       });
+    }
+    /* En pantallas táctiles el vinilo también se saca (o se mete) arrastrándolo con el dedo hacia cualquiera de los lados.
+       Sigue al dedo y, al soltar, se abre o se cierra según lo lejos que haya llegado (los mismos pasos que al tocar la carátula). */
+    var estrecha = window.matchMedia("(max-width: 520px)");
+    function arrastre(d, portada) {
+      var caja = d.querySelector(".disco__caja"), vin = d.querySelector(".disco__vinilo");
+      if (!caja || !vin) return;
+      var x0 = 0, y0 = 0, id = null, modo = "", abierto0 = false, p = 0;
+      function pinta(v) {
+        var n = estrecha.matches;
+        vin.style.transform = "translateX(" + (v * (n ? 33.34 : 66.7)) + "%)";
+        portada.style.transform = n ? "translateX(" + (v * -33.34) + "%)" : "";
+      }
+      function suelta() {
+        vin.style.transition = portada.style.transition = "";
+        vin.style.transform = portada.style.transform = "";
+      }
+      caja.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" || id !== null) return;
+        id = e.pointerId; x0 = e.clientX; y0 = e.clientY; modo = ""; abierto0 = d.classList.contains("abierto"); p = abierto0 ? 1 : 0;
+      });
+      caja.addEventListener("pointermove", function (e) {
+        if (e.pointerId !== id) return;
+        var dx = e.clientX - x0, dy = e.clientY - y0;
+        if (!modo) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          modo = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+          if (modo === "y") { id = null; return; }
+          try { caja.setPointerCapture(id); } catch (err) {}
+          vin.style.transition = portada.style.transition = "none";
+          d.classList.remove("asoma"); tocado = true; carga(d);
+        }
+        var ancho = vin.offsetWidth * 0.667 || 1;
+        /* vale hacia cualquier lado: cerrado, el gesto lo saca; abierto, lo guarda */
+        var avance = Math.min(1, Math.abs(dx) / ancho);
+        p = abierto0 ? 1 - avance : avance;
+        pinta(p);
+      });
+      function fin(e) {
+        if (e.pointerId !== id) return;
+        id = null;
+        if (modo !== "x") return;
+        d.__arrastrado = true; setTimeout(function () { d.__arrastrado = false; }, 350);
+        var abrir = abierto0 ? p > 0.65 : p > 0.35;
+        suelta();
+        if (abrir !== abierto0) portada.click();
+      }
+      caja.addEventListener("pointerup", fin);
+      caja.addEventListener("pointercancel", fin);
+      /* que el toque que termina un arrastre no cuente además como un clic */
+      portada.addEventListener("click", function (e) { if (d.__arrastrado && e.isTrusted) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
     }
     var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { carga(e.target); io.unobserve(e.target); } }); }, { rootMargin: "300px" }) : null;
     function activa(d) { enlaza(d); if (io) io.observe(d); else carga(d); }

@@ -180,19 +180,19 @@ def contacto():
 def proyectos():
     return [
         dict(key="fe", titulo="Farmeneur", empresa="CrowdFarming", ano="2025",
-             tags=["B2B Design", "Branding", "Design System"], img="farmeneur-portada.webp", tarjeta="tarjeta-farmeneur.webp",
+             tags=[t("Producto de 0 a 1", "0 to 1 product"), "Branding", "Design system", "User research"], img="farmeneur-portada.webp", tarjeta="tarjeta-farmeneur.webp",
              portada=t("Portada de Farmeneur", "Cover of Farmeneur"),
              resumen=t("Una plataforma para que los agricultores gestionen su finca y sus servicios en un solo lugar. Como único diseñador, me encargué de todo desde cero: la marca, el producto y las landings.", "A platform for farmers to manage their farm and services in one place. As the sole designer, I took care of everything from scratch: the brand, the product and the landing pages.")),
         dict(key="fz", titulo=t("Pagos de FarmerZone", "FarmerZone Payouts"), empresa="CrowdFarming", ano="2024",
-             tags=["B2B Design", "Partner Portal"], img="farmerzone-portada.webp", tarjeta="tarjeta-farmerzone.webp",
+             tags=["User research", t("Arquitectura de la información", "Information architecture"), "B2B"], img="farmerzone-portada.webp", tarjeta="tarjeta-farmerzone.webp",
              portada=t("Portada de Pagos de FarmerZone", "Cover of FarmerZone Payouts"),
              resumen=t("Cada mes, los agricultores recibían un Excel tan complejo que necesitaba un tutorial en YouTube. Lo convertimos en una sección de pagos clara, con trazabilidad de cada pedido hasta su pago.", "Every month, farmers received a spreadsheet so complex it needed a YouTube tutorial. We turned it into a clear payouts section that traces every order to its payment.")),
         dict(key="hub", titulo=t("Un hub central para las imágenes de los proyectos", "A central hub for project images"), empresa="CrowdFarming", ano="2025",
-             tags=["CMS", "B2B Design"], img="hub-imagenes-portada.webp", tarjeta="tarjeta-hub-imagenes.webp",
+             tags=["User research", "Interaction design", "CMS"], img="hub-imagenes-portada.webp", tarjeta="tarjeta-hub-imagenes.webp",
              portada=t("Portada del hub de imágenes", "Cover of the project image hub"),
              resumen=t("Publicar un proyecto obligaba a elegir y ordenar sus imágenes a mano, fuera del back office. Diseñé un único lugar para gestionarlas, con su texto alternativo en 7 idiomas.", "Publishing a project meant choosing and ordering its images by hand, outside the back office. I designed a single place to manage them, with alt text in 7 languages.")),
         dict(key="alerts", titulo=t("Alertas, favoritos y búsquedas guardadas", "Alerts, favourites and saved searches"), empresa="Astara Store", ano="2023",
-             tags=["B2C Design", "Search and Discovery"], img="alertas-portada.webp", tarjeta="tarjeta-alertas.webp",
+             tags=[t("Flujos de usuario", "User flows"), t("Prototipado", "Prototyping"), "B2C"], img="alertas-portada.webp", tarjeta="tarjeta-alertas.webp",
              portada=t("Portada de Alertas, favoritos y búsquedas guardadas", "Cover of Alerts, favourites and saved searches"),
              resumen=t("Comprar un coche es una decisión larga y meditada. Diseñé favoritos, búsquedas guardadas y alertas para que encontrar el coche ideal no fuera empezar de cero cada vez.", "Buying a car is a long, considered decision. I designed favourites, saved searches and alerts so that finding the right car didn’t mean starting from scratch every time.")),
     ]
@@ -268,7 +268,7 @@ def sobre():
       + parada("2021", formacion, "Interaction Design Program | UX/UI", "La Nave Nodriza", t("Noviembre 2021 - Junio 2022", "November 2021 - June 2022"),
                 t("El salto al producto digital: diseño de interacción y UX/UI.", "The leap into digital product: interaction design and UX/UI."))
       + parada("2022", trabajo, "Product Designer", "Astara Store", t("Octubre 2022 - Febrero 2024", "October 2022 - February 2024"),
-                t("Diseño end-to-end (UX/UI) de la experiencia de compra online de vehículos (sector automoción) y de funcionalidades del Marketplace y de otras marcas de la casa, en estrecha colaboración con producto y tecnología.", "End-to-end (UX/UI) design of the online vehicle buying experience (automotive) and of Marketplace features and other in-house brands, working closely with product and engineering."))
+                t("Diseño end-to-end (UX/UI) de la experiencia de compra online de vehículos (sector automoción) y de funcionalidades del Marketplace y de otras marcas de la casa, en estrecha colaboración con producto y tecnología. Bajo la dirección de <strong>Ignacio Buenhombre</strong>.", "End-to-end (UX/UI) design of the online vehicle buying experience (automotive) and of Marketplace features and other in-house brands, working closely with product and engineering. Under the leadership of <strong>Ignacio Buenhombre</strong>."))
       + parada("2024", trabajo, "Product Designer", "CrowdFarming", t("Febrero 2024 - Noviembre 2026", "February 2024 - November 2026"),
                 t("Diseñé desde cero Farmeneur, cooperativa digital para agricultores europeos (+350 usuarios): conceptualización, UX/UI e identidad visual, como único diseñador y trabajando con desarrollo hasta su implementación. Rediseñé las herramientas internas de gestión de pagos y de organización de recursos visuales, y contribuí a la creación y evolución del Design System.", "I designed Farmeneur from scratch, a digital cooperative for European farmers (350+ users): concept, UX/UI and visual identity, as the only designer and working with engineering through to implementation. I redesigned the internal payment management and visual asset tools, and contributed to the creation and evolution of the Design System."))
     )
@@ -291,7 +291,7 @@ def sobre():
     <div class="bio__texto">
       <p>{t("Nací en Colombia y vivo en Madrid desde los nueve años, así que suelo decir que soy colombiano de Carabanchel y Moratalaz.", "I was born in Colombia and have lived in Madrid since I was nine, so I like to say I’m a Colombian from Carabanchel and Moratalaz.")}</p>
       <p>{t("Estudié artes gráficas y mis inicios en el diseño fueron en el mundo editorial. Con el tiempo me entró la curiosidad por la parte más creativa de los proyectos y me encaminé hacia la dirección de arte y el diseño gráfico.", "I studied graphic arts and started out in editorial design. Over time my curiosity pulled me towards the more creative side of projects, and I moved into art direction and graphic design.")}</p>
-      <p>{t("Tras ocho años en publicidad y marketing, decidí lanzarme a una nueva aventura: el producto digital UX/UI. Allí aprovecho toda mi experiencia previa en diseño para crear experiencias de interacción y resolver problemas reales.", "After eight years in advertising and marketing, I decided to take on a new adventure: digital product design, UX/UI. There I bring all my previous design experience to interaction design and problem solving.")}</p>
+      <p>{t("Tras ocho años en publicidad y marketing, decidí lanzarme a una nueva aventura: el producto digital UX/UI. Allí aprovecho toda mi experiencia previa en diseño para crear experiencias de usuario y resolver problemas reales.", "After eight years in advertising and marketing, I decided to take on a new adventure: digital product design, UX/UI. There I bring all my previous design experience to crafting user experiences and solving real problems.")}</p>
       <p>{t("Trabajo con IA como una herramienta más del proceso: me ayuda a explorar opciones, prototipar en código real y validar ideas más rápido, sin perder el criterio de diseño. Este portfolio lo he construido así, iterando cada detalle hasta publicarlo.", "I work with AI as one more tool in the process: it helps me explore options, prototype in real code and validate ideas faster, without losing design judgement. I built this portfolio that way, iterating every detail until it went live.")}</p>
     </div>
     <a class="enlace-cv" href="{PRE}{cv}" target="_blank" rel="noopener"><svg class="enlace-cv__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{t("Descargar currículum", "Download CV")}</a>
@@ -299,21 +299,17 @@ def sobre():
   </div>
 </section>
 </div>
+<section class="cierre-gris">
+  <div class="cierre__dibujo cierre__musica" role="img" aria-label="{t("Ilustración de un personaje con un radiocasete por cabeza, con la música sonando", "Illustration of a character with a boombox for a head, with music playing")}"><img src="{PRE}assets/img/musica-andres.webp" alt="" width="521" height="536"><img class="cierre__onda cierre__onda--izq" src="{PRE}assets/img/musica-onda-izq.webp" alt="" width="521" height="536"><img class="cierre__onda cierre__onda--der" src="{PRE}assets/img/musica-onda-der.webp" alt="" width="521" height="536"></div></section>
+{musica()}
 <section class="detalle">
   <div class="journey" id="recorrido">
     <aside class="journey__lado">
       <h2>{t("Mi recorrido", "My journey")}</h2>
       <div class="journey__cabeza">
         <p class="journey__year" aria-hidden="true">2010</p>
+        <img class="journey__dibujo" src="{PRE}assets/img/puerta-recorrido.webp" alt="" aria-hidden="true" width="1000" height="1210">
       </div>
-      <h3 class="journey__sub">{t("Producto y UX", "Product & UX")}</h3>
-      <ul class="habilidades">
-        <li>Product thinking</li><li>{t("UX strategy y resolución de problemas", "UX strategy and problem solving")}</li><li>{t("Flujos de usuario e interaction design", "User flows and interaction design")}</li><li>{t("Arquitectura de la información", "Information architecture")}</li><li>User research</li>
-      </ul>
-      <h3 class="journey__sub">{t("Diseño de interfaz", "Interface design")}</h3>
-      <ul class="habilidades">
-        <li>UX/UI</li><li>{t("Design systems y librerías de componentes", "Design systems and component libraries")}</li><li>{t("Prototipado y wireframing", "Prototyping and wireframing")}</li><li>{t("Diseño visual", "Visual design")}</li><li>{t("Dirección de arte y branding", "Art direction and branding")}</li>
-      </ul>
     </aside>
     <div class="journey__camino">
       <span class="journey__linea" aria-hidden="true"><span class="journey__relleno"></span></span>
@@ -321,15 +317,12 @@ def sobre():
 {paradas}        <li class="parada parada--siguiente" data-year="{t("Hoy", "Today")}">
           <span class="parada__punto" aria-hidden="true"></span>
           <p class="parada__tipo">{t("Próxima parada", "Next stop")}</p>
-          <h3 class="parada__rol">{t("¿Tu equipo?", "Your team?")}</h3>          <p class="parada__fechas"><a href="#contacto">{t("Hablemos", "Let’s talk")} →</a></p>
+          <h3 class="parada__rol">{t("¿Tu equipo?", "Your team?")}</h3>
         </li>
       </ol>
     </div>
   </div>
 </section>
-<section class="cierre-gris">
-  <div class="cierre__dibujo cierre__musica" role="img" aria-label="{t("Ilustración de un personaje con un radiocasete por cabeza, con la música sonando", "Illustration of a character with a boombox for a head, with music playing")}"><img src="{PRE}assets/img/musica-andres.webp" alt="" width="521" height="536"><img class="cierre__onda cierre__onda--izq" src="{PRE}assets/img/musica-onda-izq.webp" alt="" width="521" height="536"><img class="cierre__onda cierre__onda--der" src="{PRE}assets/img/musica-onda-der.webp" alt="" width="521" height="536"></div></section>
-{musica()}
 {contacto()}
 </main>
 """ + foot()

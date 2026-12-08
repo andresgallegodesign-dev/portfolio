@@ -1366,3 +1366,50 @@ main:has(.contacto) + .pie { background: var(--fondito); border-top: 0; padding-
 [data-tema="oscuro"] .nav-mock__win { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 18px 40px -20px rgba(0, 0, 0, 0.6); }
 [data-tema="oscuro"] .nav-mock__bar { background: #2b2d30; border-bottom-color: rgba(255, 255, 255, 0.08); }
 [data-tema="oscuro"] .nav-mock__url { background: #1d1f21; color: rgba(255, 255, 255, 0.65); }
+
+/* Discos: en táctil, el vinilo se puede sacar arrastrando hacia los lados (el scroll vertical sigue funcionando) */
+@media (hover: none) { .disco__caja { touch-action: pan-y; } }
+
+/* Recorrido en móvil: solo las tres últimas etapas y un botón para ver las anteriores */
+.journey__mas { display: none; }
+@media (max-width: 800px) {
+  .journey.recortado .parada--antigua { display: none; }
+  .journey.recortado .journey__mas {
+    display: inline-flex; align-items: center; position: relative; isolation: isolate; margin: 0 0 28px;
+    appearance: none; background: transparent; border: 0; padding: 11px 20px; border-radius: 999px; color: inherit; cursor: pointer;
+    font-family: var(--font-ui); font-size: var(--fs-sm);
+  }
+  .journey__mas::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 999px; border: 1.5px solid currentColor; opacity: .55; filter: url(#trazo-fino); }
+}
+/* Recorrido en escritorio (8 dic 2026): vertical y compacto. Se mantiene la columna fija con el año grande
+   y la línea que se rellena, pero cada etapa ocupa menos: tipo y fechas en una línea, cargo y empresa en otra,
+   y menos aire entre etapas. */
+@media (min-width: 761px) {
+  .journey__lado { top: 96px; }
+  .journey__cabeza { margin-bottom: 0; }
+  .paradas { gap: clamp(28px, 3.2vw, 44px); }
+  .parada { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .3em; }
+  .parada::after { content: ""; order: 3; flex-basis: 100%; height: 0; }
+  .parada__tipo { order: 1; margin: 0 0 6px; }
+  .parada__fechas { order: 2; margin: 0 0 6px; font-size: var(--fs-xs); }
+  .parada__tipo + .parada__rol ~ .parada__fechas::before { content: "· "; }
+  .parada__rol { order: 4; margin: 0; font-size: var(--fs-lg); }
+  .parada__lugar { order: 5; margin: 0; font-size: var(--fs-lg); opacity: .6; }
+  .parada__lugar::before { content: "· "; }
+  .parada__desc { order: 6; flex-basis: 100%; margin-top: 8px; max-width: 560px; line-height: 1.5; }
+  .parada__punto { top: 2px; }
+  .parada--siguiente .parada__fechas { order: 5; margin: 0; font-size: var(--fs-lg); }
+  .parada--siguiente .parada__fechas::before { content: none; }
+}
+/* Nombres destacados dentro de las etapas del recorrido */
+.parada__desc strong { font-weight: 600; }
+.detalle .parada__desc strong { color: #fff; }
+/* Recorrido: el chico que entra por la puerta junto al año. La ilustración es trazo blanco sobre negro,
+   así que se usa una versión con transparencia (puerta-recorrido.webp). */
+.detalle .journey__cabeza .journey__dibujo { mix-blend-mode: normal; opacity: .92; }
+/* En escritorio va encima del año; en móvil no se muestra. */
+@media (min-width: 761px) {
+  .detalle .journey__cabeza { flex-direction: column; align-items: flex-start; gap: 0; }
+  .detalle .journey__cabeza .journey__dibujo { order: -1; height: clamp(150px, 14vw, 190px); margin: 0 0 16px; }
+}
+@media (max-width: 760px) { .detalle .journey__cabeza .journey__dibujo { display: none; } }
