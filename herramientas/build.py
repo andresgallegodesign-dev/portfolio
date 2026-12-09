@@ -484,6 +484,13 @@ def cms():
     return caso("cms", t("Dejar de gestionar a mano los pagos de los agricultores, en la FarmerZone, y las imágenes de cada proyecto, en el back office interno.", "No more handling by hand: farmers’ payouts, in the FarmerZone, and each project’s images, in the internal back office."),
         metas("CrowdFarming (2024–2025)", (t("Agrotech, E-commerce", "Agrotech, E-commerce"), "CMS, B2B Design, Partner Portal", t("Producto, Desarrollo, Finanzas y Back Office", "Product, Development, Finance and Back Office"))), secciones_cms(t, media, duo, co, ul), "alerts")
 
+from caso_farmeneur import secciones_farmeneur
+def farmeneur():
+    """Caso Farmeneur (9 dic 2026), con la estructura del caso de Astara. Los textos viven en caso_farmeneur.py."""
+    return caso("fe", t("Diseñar desde cero la plataforma de una cooperativa digital para agricultores europeos.", "Designing from scratch the platform of a digital cooperative for European farmers."),
+        metas("CrowdFarming · Farmeneur (2025)", (t("Agrotech, SaaS, Marketplace", "Agrotech, SaaS, Marketplace"), "B2B Design, Branding, Design System", t("Product owner y equipo de desarrollo", "Product owner and development team"))),
+        secciones_farmeneur(t, media, duo, co, ul, pantalla, navegador), "cms")
+
 # Casos antiguos de Pagos (fz) y Hub (hub): desde el 8 dic 2026 ya no se generan (su contenido está en cms()).
 # Se conservan solo como referencia; sus direcciones redirigen al caso combinado (ver REDIRECCIONES).
 def fz():
@@ -639,7 +646,8 @@ def navegador(img, url, alt, w, h, cap):
             f'<div class="nav-mock__view"><img src="{PRE}assets/img/farmeneur/{img}" alt="{alt}" loading="lazy" style="--sube:-{sube}%"></div>'
             f'</div><figcaption>{cap}</figcaption></figure>')
 
-def farmeneur():
+def farmeneur_v2():
+    """Versión del 9 dic (hilo narrativo). Ya no se genera: el caso vive en caso_farmeneur.py (ver farmeneur())."""
     S = [
      (t("Contexto", "Context"), f"""<p>{t("CrowdFarming es una plataforma en la que los consumidores compran directamente a los agricultores: naranjas, aguacates o aceite que van de la finca a casa, sin intermediarios y a un precio justo. Más de 3.500 productores venden a través de ella y gestionan sus ventas desde un área privada, la FarmerZone.", "CrowdFarming is a platform where consumers buy directly from farmers: oranges, avocados or olive oil that go from the farm to their home, with no middlemen and at a fair price. More than 3,500 producers sell through it and manage their sales from a private area, the FarmerZone.")}</p>
 <p>{t("A principios de 2025, CrowdFarming quiso ir más allá de la venta y lanzó Farmeneur (<em>farmer</em> + <em>entrepreneur</em>): una cooperativa digital en la que cada finca sigue siendo independiente, pero comparte herramientas, servicios y mejores condiciones.", "In early 2025, CrowdFarming wanted to go beyond selling and launched Farmeneur (<em>farmer</em> + <em>entrepreneur</em>): a digital cooperative where every farm stays independent, but shares tools, services and better terms.")}</p>
