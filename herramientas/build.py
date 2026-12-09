@@ -205,10 +205,10 @@ def proyectos():
              portada=t("Portada de Farmeneur", "Cover of Farmeneur"),
              resumen=t("Farmeneur es una cooperativa digital para agricultores europeos. Como único diseñador, me encargué de la marca, la estructura de la plataforma y el producto, trabajando con desarrollo hasta su lanzamiento.", "Farmeneur is a digital cooperative for European farmers. As the sole designer, I owned the brand, the platform structure and the product, working with engineering through to launch.")),
         dict(key="cms", titulo=t("Pagos e imágenes: dos herramientas de gestión en CrowdFarming", "Payouts and images: two management tools at CrowdFarming"), empresa="CrowdFarming", ano="2024–2025",
-             titular=t("Herramientas de gestión que convierten el trabajo manual en autonomía", "Management tools that turn manual work into autonomy"),
+             titular=t("CMS y visualización de datos: pagos para los agricultores e imágenes para el equipo", "CMS and data visualisation: payouts for farmers and images for the team"),
              tags=["User research", t("Arquitectura de la información", "Information architecture"), "Interaction design", "B2B"], img="cms-portada.webp", tarjeta="tarjeta-cms.webp",
              portada=t("Portada de Pagos e imágenes", "Cover of Payouts and images"),
-             resumen=t("Los agricultores recibían sus pagos en un Excel que necesitaba un tutorial, y el equipo ordenaba a mano las imágenes de cada proyecto. Investigué los dos procesos y los llevé dentro de la plataforma: más de 350 agricultores consultan ya sus pagos con cada pedido trazado, y diseñé un hub para gestionar las imágenes en un solo lugar, con su texto alternativo en 7 idiomas.", "Farmers received their payouts in a spreadsheet that needed a tutorial, and the team ordered each project’s images by hand. I researched both processes and brought them into the platform: 350+ farmers now check their payouts with every order traced, and I designed a hub to manage images in one place, with alt text in 7 languages.")),
+             resumen=t("Por un lado, una sección de la FarmerZone donde más de 350 agricultores visualizan sus pagos, cada uno enlazado con sus pedidos. Por otro, un hub en el back office para gestionar las imágenes de cada proyecto, con su texto alternativo en 7 idiomas.", "On one side, a FarmerZone section where 350+ farmers view their payouts, each linked to its orders. On the other, a back office hub to manage each project’s images, with alt text in 7 languages.")),
         dict(key="alerts", titulo=t("Alertas, favoritos y búsquedas guardadas", "Alerts, favourites and saved searches"), empresa="Astara Store", ano="2023", nombre=t("Alertas y favoritos", "Alerts & favourites"),
              titular=t("Cómo aumentar la recurrencia en un marketplace de coches", "How to drive repeat visits in a car marketplace"),
              tags=[t("Flujos de usuario", "User flows"), t("Prototipado", "Prototyping"), "B2C"], img="alertas-portada.webp", tarjeta="tarjeta-alertas.webp",
@@ -481,7 +481,7 @@ def metas(empresa, rol_sector_foco_con):
 from caso_cms import secciones_cms
 def cms():
     """Caso combinado (8 dic 2026): Pagos de la FarmerZone + hub de imágenes de FRP. Los textos viven en caso_cms.py."""
-    return caso("cms", t("Dejar de gestionar a mano los pagos de los agricultores, en la FarmerZone, y las imágenes de cada proyecto, en el back office interno.", "No more handling by hand: farmers’ payouts, in the FarmerZone, and each project’s images, in the internal back office."),
+    return caso("cms", t("Dos proyectos independientes en CrowdFarming: una herramienta para que los agricultores visualicen sus pagos en la FarmerZone y otra para gestionar las imágenes de cada proyecto en el back office.", "Two independent projects at CrowdFarming: a tool for farmers to view their payouts in the FarmerZone, and another to manage each project’s images in the back office."),
         metas("CrowdFarming (2024–2025)", (t("Agrotech, E-commerce", "Agrotech, E-commerce"), "CMS, B2B Design, Partner Portal", t("Producto, Desarrollo, Finanzas y Back Office", "Product, Development, Finance and Back Office"))), secciones_cms(t, media, duo, co, ul), "alerts")
 
 # Casos antiguos de Pagos (fz) y Hub (hub): desde el 8 dic 2026 ya no se generan (su contenido está en cms()).
