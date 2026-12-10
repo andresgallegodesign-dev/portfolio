@@ -498,7 +498,7 @@ def cms():
 from caso_farmeneur import secciones_farmeneur
 def farmeneur():
     """Caso Farmeneur (9 dic 2026), con la estructura del caso de Astara. Los textos viven en caso_farmeneur.py."""
-    return caso("fe", t("Diseñar desde cero la plataforma de una cooperativa digital para agricultores europeos.", "Designing from scratch the platform of a digital cooperative for European farmers."),
+    return caso("fe", t("Diseñar desde cero la marca y la plataforma de una cooperativa digital para agricultores europeos.", "Designing from scratch the brand and platform of a digital cooperative for European farmers."),
         metas("CrowdFarming · Farmeneur (2025)", (t("Agrotech, SaaS, Marketplace", "Agrotech, SaaS, Marketplace"), "B2B Design, Branding, Design System", t("Product owner y equipo de desarrollo", "Product owner and development team"))),
         secciones_farmeneur(t, media, duo, co, ul, pantalla, navegador), "cms")
 
@@ -704,7 +704,7 @@ def farmeneur_v2():
 {co(t("🧩 La plataforma quedó preparada para crecer: ya conviven productos propios, como el área CrowdFarming, AgriFactu o el asistente RegenAI, y de partners, como el seguro agrario, todos con el mismo catálogo y la misma plantilla.", "🧩 The platform was built to grow: it already hosts our own products, like the CrowdFarming area, AgriFactu or the RegenAI assistant, and partner ones, like the farm insurance, all through the same catalogue and template."), "callout--gris")}
 {co(t("🧾 AgriFactu, de pago anual, está en producción y ya lo usan unos 15 agricultores, sobre todo los que venían de la herramienta antigua.", "🧾 AgriFactu, on an annual subscription, is live and already used by around 15 farmers, mostly those who came from the old tool."), "callout--gris")}""", ""),
     ]
-    return caso("fe", t("Diseñar desde cero la plataforma de una cooperativa digital para agricultores europeos.", "Designing from scratch the platform of a digital cooperative for European farmers."),
+    return caso("fe", t("Diseñar desde cero la marca y la plataforma de una cooperativa digital para agricultores europeos.", "Designing from scratch the brand and platform of a digital cooperative for European farmers."),
         metas("CrowdFarming · Farmeneur (2025)", (t("Agrotech, SaaS, Marketplace", "Agrotech, SaaS, Marketplace"), "B2B Design, Branding, Design System", t("Product owner y equipo de desarrollo", "Product owner and development team"))), S, "cms")
 
 def build(lang):
