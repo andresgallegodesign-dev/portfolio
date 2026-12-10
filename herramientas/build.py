@@ -16,19 +16,23 @@ def t(es, en): return en if L == "en" else es
 FILES = {
     "index":    {"es": "index.html",              "en": "index.html"},
     "about":    {"es": "sobre-mi.html",           "en": "about.html"},
-    "personal": {"es": "personal.html",           "en": "personal.html"},
+    "personal": {"es": "visual.html",             "en": "visual.html"},
     "cms":      {"es": "herramientas-gestion.html", "en": "management-tools.html"},
     "alerts":   {"es": "alertas-favoritos.html",  "en": "alerts-favourites.html"},
     "fe":       {"es": "farmeneur.html",          "en": "farmeneur.html"},
 }
 # Direcciones antiguas que ahora redirigen (8 dic 2026: Pagos y Hub se fusionan en el caso «cms»)
 REDIRECCIONES = {
-    "es": {"farmerzone-pagos.html": "herramientas-gestion#pagos", "hub-imagenes.html": "herramientas-gestion#imagenes"},
-    "en": {"farmerzone-payouts.html": "management-tools#pagos", "central-image-hub.html": "management-tools#imagenes"},
+    # 10 dic 2026: Personal pasa a llamarse Visual (/personal → /visual)
+    "es": {"farmerzone-pagos.html": "herramientas-gestion#pagos", "hub-imagenes.html": "herramientas-gestion#imagenes", "personal.html": "visual"},
+    "en": {"farmerzone-payouts.html": "management-tools#pagos", "central-image-hub.html": "management-tools#imagenes", "personal.html": "visual"},
 }
 def redireccion(lang, destino):
     canon = SITE + ("/" if lang == "es" else "/en/") + destino.split("#")[0]
-    titulo = "Pagos e imágenes · Andrés Gallego" if lang == "es" else "Payouts and images · Andrés Gallego"
+    if destino == "visual":
+        titulo = "Visual · Andrés Gallego"
+    else:
+        titulo = "Pagos e imágenes · Andrés Gallego" if lang == "es" else "Payouts and images · Andrés Gallego"
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>

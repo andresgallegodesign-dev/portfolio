@@ -25,16 +25,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andresgallego.com/en/about"/>
   </url>
   <url>
-    <loc>https://andresgallego.com/personal</loc>
-    <lastmod>2026-12-08</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://andresgallego.com/personal"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andresgallego.com/en/personal"/>
+    <loc>https://andresgallego.com/visual</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://andresgallego.com/visual"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andresgallego.com/en/visual"/>
   </url>
   <url>
-    <loc>https://andresgallego.com/en/personal</loc>
-    <lastmod>2026-12-08</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://andresgallego.com/personal"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andresgallego.com/en/personal"/>
+    <loc>https://andresgallego.com/en/visual</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://andresgallego.com/visual"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andresgallego.com/en/visual"/>
   </url>
   <url>
     <loc>https://andresgallego.com/herramientas-gestion</loc>
