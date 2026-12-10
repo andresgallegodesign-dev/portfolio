@@ -425,6 +425,7 @@ def personal():
 <div class="personal">
 <header><img class="dibujo dibujo--cierre dibujo--titulo" src="{PRE}assets/img/pieces.webp" alt="{t("Ilustración animada de una figura de pie", "Animated illustration of a standing figure")}"><h1 class="sr-solo">Personal</h1><p>{t("Ilustraciones y otros trabajos.", "Illustrations and other work.")}</p></header>
 <section class="ilustraciones" aria-label="{t("Ilustración y otros trabajos", "Illustration and other work")}">
+<p class="ilustraciones__intro">{t("Dibujar es lo que más disfruto fuera del producto digital. Aquí junto ilustraciones, camisetas, carteles y alguna portada, casi siempre con el skate y la música de fondo.", "Drawing is what I enjoy most outside digital product. Here I gather illustrations, T-shirts, posters and the odd cover, almost always with skateboarding and music in the background.")}</p>
 <div class="galeria">
 {g}</div>
 </section>

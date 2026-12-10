@@ -33,6 +33,17 @@
   /* Imágenes: si el archivo no existe, se muestra un marcador con el nombre que debe tener. */
   document.querySelectorAll(".media__box").forEach(function (box) {
     var img = box.querySelector("img");
+    var vid = box.querySelector("video");
+    if (vid) {
+      /* Animaciones de la galería: quitar el esqueleto cuando llega el primer fotograma.
+         Con «reducir movimiento» no se reproducen solas: se quedan quietas y se pueden poner con los controles. */
+      function listo() { box.classList.add("is-loaded"); }
+      if (vid.readyState >= 2) listo(); else vid.addEventListener("loadeddata", listo);
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        vid.removeAttribute("autoplay"); vid.pause(); vid.controls = true; vid.preload = "auto";
+      }
+      return;
+    }
     if (!img) return;
     function ok() { box.classList.add("is-loaded"); }
     function falta() {

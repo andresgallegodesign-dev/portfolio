@@ -1,6 +1,7 @@
 # Galería de la página Personal: una lista de filas, de arriba abajo.
 # Cada fila tiene 1 imagen (ancho completo) o 2 (pareja con la misma altura).
 # Cada imagen: (archivo en assets/img/personal/, texto alternativo ES, texto alternativo EN, ancho, alto).
+# Los .mp4 son animaciones: vídeo en bucle, sin sonido y con reproducción automática (main.js la para con «reducir movimiento»).
 # build.py la usa para generar personal.html; se puede editar sin tocar build.py.
 
 FILAS = [
@@ -13,6 +14,8 @@ FILAS = [
      ('dogs.webp', 'Montaña de perros', 'Mountain of dogs', 533, 400)],
     [('helados-pattern.webp', 'Patrón de helados', 'Ice cream pattern', 1, 1),
      ('music.webp', 'Patrón de música y conciertos', 'Music and concerts pattern', 1, 1)],
+    [('mundo-skate-animado.mp4', 'Animación: chico sobre dos monopatines sosteniendo el mundo', 'Animation: boy on two skateboards holding up the world', 800, 600),
+     ('flores.mp4', 'Animación: chico con camisa de lunares sujetando dos flores', 'Animation: boy in a polka-dot shirt holding two flowers', 1600, 1200)],
     [('personas.webp', 'Maraña de personas entrelazadas en grises y naranja', 'Tangle of intertwined people in greys and orange', 1200, 1200),
      ('cuadro-camisa.webp', 'Chico de espaldas con camisa estampada dentro de un marco, con un cigarro en la mano', 'Boy seen from behind in a patterned shirt inside a frame, holding a cigarette', 1200, 1200)],
     [('yorokobu-skatepark.webp', 'Portada para Yorokobu con un skatepark isométrico y contraportada de Volkswagen', 'Yorokobu cover with an isometric skatepark and Volkswagen back cover', 1920, 1280)],
@@ -34,8 +37,13 @@ def galeria_html(lang, pre):
     def fig(fl, es, en, w, h, par):
         alt = es if lang == "es" else en
         st = f' style="flex: {w/h:.4f} 1 0"' if par else ""
+        src = f"{pre}assets/img/personal/{fl}"
+        if fl.endswith(".mp4"):
+            dentro = f'<video src="{src}" autoplay muted loop playsinline preload="metadata" aria-label="{alt}"></video>'
+        else:
+            dentro = f'<img src="{src}" alt="{alt}" loading="lazy">'
         return (f'<figure class="media "{st}><div class="media__box" style="--ratio:{w} / {h}">'
-                f'<img src="{pre}assets/img/personal/{fl}" alt="{alt}" loading="lazy"></div></figure>')
+                f'{dentro}</div></figure>')
     g = ""
     for fila in FILAS:
         if len(fila) == 1:
