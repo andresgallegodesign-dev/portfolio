@@ -7,6 +7,13 @@ import os as _os
 OUT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # raíz del repo (la carpeta que contiene "herramientas")
 EMAIL = "andresgallego.design@gmail.com"
 SITE = "https://andresgallego.com"
+# Versión de style.css y main.js (huella de su contenido): va en la dirección (?v=) para que el navegador
+# no use una copia vieja de la caché cuando cambian.
+import hashlib as _hl
+def _huella(ruta):
+    return _hl.md5(open(_os.path.join(OUT, ruta), "rb").read()).hexdigest()[:8]
+V_CSS = _huella("assets/css/style.css")
+V_JS = _huella("assets/js/main.js")
 L = "es"      # idioma que se está generando
 PRE = ""      # prefijo hacia la raíz del sitio ("" en español, "../" en inglés)
 
@@ -107,7 +114,7 @@ def head(key, title, desc):
 <link rel="icon" type="image/png" sizes="32x32" href="{PRE}assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="{PRE}assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="{PRE}assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="{PRE}assets/css/style.css">
+<link rel="stylesheet" href="{PRE}assets/css/style.css?v={V_CSS}">
 <style>
 .cargando{{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:4px;background:#fff;opacity:0;pointer-events:none;animation:cargando-entra .3s ease 1.2s forwards;transition:opacity .4s ease}}
 .cargando.fuera{{animation:none;opacity:0!important;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}}
@@ -120,7 +127,7 @@ def head(key, title, desc):
 @media (prefers-reduced-motion:reduce){{.cargando__puntos i{{animation:none;opacity:.6}}}}
 </style>
 <noscript><style>.cargando{{display:none}}</style></noscript>
-<script src="{PRE}assets/js/main.js" defer></script>
+<script src="{PRE}assets/js/main.js?v={V_JS}" defer></script>
 </head>
 <body>
 <div class="cargando" id="cargando" role="status" aria-live="polite"><img class="cargando__cab" data-src="{PRE}assets/img/cabezon-mini.webp" alt=""><div class="cargando__puntos" aria-hidden="true"><i></i><i></i><i></i></div><span class="solo-lectores">{t("Cargando…", "Loading…")}</span></div>
