@@ -211,10 +211,10 @@ def contacto():
 def proyectos():
     return [
         dict(key="fe", titulo="Farmeneur", empresa="CrowdFarming", ano="2025", nombre="Farmeneur",
-             titular=t("De cero a más de 400 agricultores: la plataforma que reúne su finca y sus servicios", "From zero to 400+ farmers: one platform for their farm and services"),
+             titular=t("De cero a más de 400 agricultores: una sola plataforma para su información, sus herramientas y sus servicios", "From zero to 400+ farmers: one platform for their information, tools and services"),
              tags=[t("Producto de 0 a 1", "0 to 1 product"), "Branding", "Design system", "User research"], img="farmeneur-portada.webp", tarjeta="tarjeta-farmeneur.webp",
              portada=t("Portada de Farmeneur", "Cover of Farmeneur"),
-             resumen=t("Farmeneur es una cooperativa digital para agricultores europeos. Como único diseñador, me encargué de la marca, la estructura de la plataforma y el producto, trabajando con desarrollo hasta su lanzamiento.", "Farmeneur is a digital cooperative for European farmers. As the sole designer, I owned the brand, the platform structure and the product, working with engineering through to launch.")),
+             resumen=t("La marca y la plataforma de una cooperativa digital para agricultores, desde la primera idea hasta producción.", "The brand and platform of a digital cooperative for farmers, from the first idea to production.")),
         dict(key="cms", titulo=t("Pagos e imágenes: dos herramientas de gestión en CrowdFarming", "Payouts and images: two management tools at CrowdFarming"), empresa="CrowdFarming", ano="2024–2025",
              titular=t("CMS y visualización de datos: pagos para los agricultores e imágenes para el equipo", "CMS and data visualisation: payouts for farmers and images for the team"),
              tags=["User research", t("Arquitectura de la información", "Information architecture"), "Interaction design", "B2B"], img="cms-portada.webp", tarjeta="tarjeta-cms.webp",
