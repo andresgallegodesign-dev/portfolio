@@ -423,9 +423,8 @@ def personal():
     return head("personal", t("Personal · Andrés Gallego", "Personal · Andrés Gallego"),
                 t("Ilustraciones y otros trabajos de Andrés Gallego.", "Illustrations and other work by Andrés Gallego.")) + nav("x", "personal") + f"""<main id="main" class="page">
 <div class="personal">
-<header><img class="dibujo dibujo--cierre dibujo--titulo" src="{PRE}assets/img/pieces.webp" alt="{t("Ilustración animada de una figura de pie", "Animated illustration of a standing figure")}"><h1 class="sr-solo">Personal</h1><p>{t("Ilustraciones y otros trabajos.", "Illustrations and other work.")}</p></header>
+<header><img class="dibujo dibujo--cierre dibujo--titulo" src="{PRE}assets/img/pieces.webp" alt="{t("Ilustración animada de una figura de pie", "Animated illustration of a standing figure")}"><h1 class="sr-solo">Personal</h1><p class="personal__intro">{t("Disfruto mucho dibujando, probando colores, herramientas nuevas y otras formas de comunicar, sobre todo si tiene que ver con la música o con el skate, de donde vengo. Aquí tienes una selección de ilustraciones y un par de proyectos de mi etapa gráfica.", "I really enjoy drawing, playing with colour and trying new tools and ways to communicate, especially around music and skateboarding, which is where I come from. Here’s a selection of illustrations and a couple of projects from my graphic design days.")}</p></header>
 <section class="ilustraciones" aria-label="{t("Ilustración y otros trabajos", "Illustration and other work")}">
-<p class="ilustraciones__intro">{t("Dibujar es lo que más disfruto fuera del producto digital. Aquí junto ilustraciones, camisetas, carteles y alguna portada, casi siempre con el skate y la música de fondo.", "Drawing is what I enjoy most outside digital product. Here I gather illustrations, T-shirts, posters and the odd cover, almost always with skateboarding and music in the background.")}</p>
 <div class="galeria">
 {g}</div>
 </section>

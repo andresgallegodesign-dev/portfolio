@@ -1421,5 +1421,5 @@ main:has(.contacto) + .pie { background: var(--fondito); border-top: 0; padding-
 /* Animaciones de la galería (vídeo en bucle): mismo comportamiento que las imágenes */
 .media__box video { display: block; width: 100%; height: 100%; object-fit: contain; }
 .media__box.is-loaded video { height: auto; }
-/* Intro de la galería de Personal */
-.ilustraciones__intro { margin: 0 0 32px; font-size: var(--fs-lg); opacity: .8; max-width: 560px; }
+/* Intro de Personal, bajo la ilustración del título */
+.personal header .personal__intro { max-width: 620px; margin: 0 auto; text-wrap: pretty; }
