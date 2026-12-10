@@ -1422,4 +1422,4 @@ main:has(.contacto) + .pie { background: var(--fondito); border-top: 0; padding-
 .media__box video { display: block; width: 100%; height: 100%; object-fit: contain; }
 .media__box.is-loaded video { height: auto; }
 /* Intro de Personal, bajo la ilustración del título */
-.personal header .personal__intro { max-width: 620px; margin: 0 auto; text-wrap: pretty; }
+.personal header .personal__intro { max-width: 1040px; margin: 0 auto; text-align: left; padding-right: clamp(0px, calc(100% - 680px), 360px); text-wrap: pretty; }
