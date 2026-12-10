@@ -155,7 +155,7 @@ def nav(cur, key):
   <div class="nav-pill">
     {a("nav-tl", ("#trabajos" if key == "index" else u("index") + "#trabajos"), t("Proyectos", "Work"), "h")}
     {a("nav-tr", u("about"), t("Sobre mí", "About"), "s")}
-    {a("nav-bl", u("personal"), "Personal", "x")}
+    {a("nav-bl", u("personal"), "Visual", "x")}
     {a("nav-br", ("#contacto" if key in ("index", "about", "personal") else u("index") + "#contacto"), t("Contacto", "Contact"), "c")}
   </div>
 </nav>
@@ -420,10 +420,10 @@ def personal():
         vis += (f'    <article class="visual"><a class="visual__enlace" href="{url}" target="_blank" rel="noopener">'
                 + media("personal/" + fl, alt, "7 / 4") +
                 f'<h3>{titulo}</h3><p class="visual__meta">{meta}</p><p class="visual__ver">{t("Ver en Behance", "View on Behance")} →</p></a></article>\n')
-    return head("personal", t("Personal · Andrés Gallego", "Personal · Andrés Gallego"),
+    return head("personal", t("Visual · Andrés Gallego", "Visual · Andrés Gallego"),
                 t("Ilustraciones y otros trabajos de Andrés Gallego.", "Illustrations and other work by Andrés Gallego.")) + nav("x", "personal") + f"""<main id="main" class="page">
 <div class="personal">
-<header><img class="dibujo dibujo--cierre dibujo--titulo" src="{PRE}assets/img/pieces.webp" alt="{t("Ilustración animada de una figura de pie", "Animated illustration of a standing figure")}"><h1 class="sr-solo">Personal</h1><p class="personal__intro">{t("Disfruto mucho dibujando, probando colores, herramientas nuevas y otras formas de comunicar, especialmente vinculadas con la música y mi background con el skateboarding. Aquí tienes una selección de ilustraciones y un par de proyectos de mi etapa gráfica.", "I really enjoy drawing, playing with colour and trying new tools and ways to communicate, especially ones connected to music and my background in skateboarding. Here’s a selection of illustrations and a couple of projects from my graphic design days.")}</p></header>
+<header><img class="dibujo dibujo--cierre dibujo--titulo" src="{PRE}assets/img/pieces.webp" alt="{t("Ilustración animada de una figura de pie", "Animated illustration of a standing figure")}"><h1 class="sr-solo">Visual</h1><p class="personal__intro">{t("Disfruto mucho dibujando, probando colores, herramientas nuevas y otras formas de comunicar, especialmente vinculadas con la música y mi background con el skateboarding. Aquí tienes una selección de ilustraciones y un par de proyectos de mi etapa gráfica.", "I really enjoy drawing, playing with colour and trying new tools and ways to communicate, especially ones connected to music and my background in skateboarding. Here’s a selection of illustrations and a couple of projects from my graphic design days.")}</p></header>
 <section class="ilustraciones" aria-label="{t("Ilustración y otros trabajos", "Illustration and other work")}">
 <div class="galeria">
 {g}</div>
